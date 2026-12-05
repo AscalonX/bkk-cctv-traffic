@@ -1,11 +1,14 @@
+from functools import cache
 from pathlib import Path
 
+import duckdb
 import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parent
 INPUTS = ROOT / "inputs"
 OUTPUTS = ROOT / "outputs"
+CATALOG = ROOT.parent / "data" / "lake" / "catalog.ducklake"
 SIDES = ("incoming", "outgoing")
 CONTINUOUS = ["km_from_center", "schools_500m", "offices_500m", "malls_clean_1000m", "rail_1000m",
               "lanes_total", "bus_stops_500m", "signals_500m"]
@@ -17,18 +20,38 @@ def read_panel(name):
     return pd.read_csv(INPUTS / name, dtype={"camera": str}, parse_dates=["hour_start"])
 
 
+def lake(read_only=True):
+    if not CATALOG.exists():
+        raise FileNotFoundError(f"DuckLake catalog missing at {CATALOG}; run lake/build.py first")
+    con = duckdb.connect()
+    con.sql("INSTALL ducklake; LOAD ducklake")
+    con.sql(f"ATTACH 'ducklake:{CATALOG}' AS lake" + (" (READ_ONLY)" if read_only else ""))
+    return con
+
+
+@cache
+def cached_lake_table(name):
+    return lake().execute(f"SELECT * FROM lake.{name}").df()
+
+
+def lake_table(name):
+    return cached_lake_table(name).copy()
+
+
+def write_insights(tables):
+    con = lake(read_only=False)
+    for name, table in tables.items():
+        con.register("frame", table)
+        con.sql(f"CREATE OR REPLACE TABLE lake.insights.{name} AS SELECT * FROM frame")
+        con.unregister("frame")
+
+
 def features():
-    table = pd.read_csv(INPUTS / "camera_features_v3.csv", dtype={"camera": str})
-    return table.rename(columns={"malls_1000m": "malls_clean_1000m"})
+    return lake_table("silver.camera_features")
 
 
 def capacities():
-    review = pd.read_csv(INPUTS / "capacity_review.csv", dtype={"camera": str}, encoding="utf-8-sig")
-    out = review[["camera"]].copy()
-    for side in SIDES:
-        chosen = review[f"{side}_capacity_fixed"].fillna(review[f"{side}_capacity_sonnet"])
-        out[f"{side}_capacity"] = chosen.where(chosen > 0)
-    return out
+    return lake_table("silver.capacity")
 
 
 def with_occupancy(data, capacity_scale=None):
@@ -53,7 +76,7 @@ def standardize(data):
 
 
 def final_panel():
-    data = read_panel("panel_v2_codetr.csv").drop(columns=["malls_1000m"])
+    data = lake_table("gold.camera_hour").drop(columns=["malls_1000m"])
     data = data.merge(features(), on="camera", how="left")
     data = data.dropna(subset=["rain_prev", "junction", "lanes_total"]).reset_index(drop=True)
     if (data["vehicles"] <= 0).any():

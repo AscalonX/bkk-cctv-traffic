@@ -52,6 +52,15 @@ def figures(final):
             charts.place_effects(m.place_counts(final), cams)]
 
 
+def insight_tables(final):
+    return {"time_effects": m.time_effects(final).rename_axis("term").reset_index(),
+            "place_effects": m.place_counts(final).rename_axis("term").reset_index(),
+            "interactions": m.interactions(final).rename_axis("term").reset_index(),
+            "hour_profile": pd.DataFrame({"weekday": m.hour_profile(final, 0), "weekend": m.hour_profile(final, 1)}).rename_axis("hour").reset_index(),
+            "weekend_by_hour": m.weekend_by_hour(final.copy()),
+            "school_by_hour": m.school_by_hour(final.copy())}
+
+
 def main():
     start = time.time()
     d.OUTPUTS.mkdir(exist_ok=True)
@@ -60,6 +69,7 @@ def main():
     text = "\n".join(analysis(final) + robustness(final))
     (d.OUTPUTS / "results.txt").write_text(text)
     paths = figures(final)
+    d.write_insights(insight_tables(final))
     print(text)
     print("figures:", *[p.name for p in paths], f"\nfinished in {time.time() - start:.0f}s")
 
