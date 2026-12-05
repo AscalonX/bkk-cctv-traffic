@@ -3,6 +3,23 @@
 2110403 DSDE-CEDT project 2026/1.
 We turn 61,319 raw BMA CCTV images into clean vehicle counts and road occupancy, join them with scraped weather, air quality and places, model what drives traffic, and show it all in a Streamlit BI dashboard.
 
+## BI dashboard
+
+![Dashboard overview](docs/guide/img/overview.png)
+
+<table>
+  <tr>
+    <td width="50%"><b>Camera explorer</b><br><img src="docs/guide/img/camera.png" alt="Camera explorer"></td>
+    <td width="50%"><b>Time &amp; weather</b><br><img src="docs/guide/img/time.png" alt="Time and weather"></td>
+  </tr>
+  <tr>
+    <td width="50%"><b>Findings</b><br><img src="docs/guide/img/findings.png" alt="Findings"></td>
+    <td width="50%"><b>Data quality &amp; lineage</b><br><img src="docs/guide/img/quality.png" alt="Data quality"></td>
+  </tr>
+</table>
+
+Full walkthrough: [`docs/BI_Dashboard_Guide.pdf`](docs/BI_Dashboard_Guide.pdf).
+
 ## Quick start
 
 ```bash
