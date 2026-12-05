@@ -1,0 +1,370 @@
+group,type,name,name_th,name_en,lat,lon,osm_id,osm_url,operator,levels,street,website,reason
+school,school,,,,13.7166695,100.528994,node/476330766,https://www.openstreetmap.org/node/476330766,,,,,no name
+school,school,,,,13.8725294,100.5532496,node/893975228,https://www.openstreetmap.org/node/893975228,,,,,no name
+mall,department_store,,,,13.8604675,100.5562322,node/893975238,https://www.openstreetmap.org/node/893975238,ึseven-eleven,,,,no name
+school,school,สถาบันดนตรี เคพีเอ็น มิวสิค,สถาบันดนตรี เคพีเอ็น มิวสิค,KPN Music Academy,13.7448769,100.5343626,node/1756133199,https://www.openstreetmap.org/node/1756133199,,,,,"not a formal school (tutoring, driving, dance, ...)"
+school,kindergarten,,,,13.7904753,100.5500343,node/1797244564,https://www.openstreetmap.org/node/1797244564,,,,,no name
+school,school,,,,13.8376082,100.5506193,node/2099152268,https://www.openstreetmap.org/node/2099152268,,,,,no name
+school,school,,,,13.7830382,100.7281916,node/3248784997,https://www.openstreetmap.org/node/3248784997,Redemtorist Thailand,,Ramkhamhaeng 184,,no name
+school,school,,,,13.8139275,100.5401594,node/4205599590,https://www.openstreetmap.org/node/4205599590,,,,,no name
+school,kindergarten,,,,13.7115154,100.5722726,node/4246684044,https://www.openstreetmap.org/node/4246684044,,,,,no name
+school,school,โรงเรียนดนตรี ป๊อปอัพ,,Pop Up Music School,13.688399,100.406648,node/4362544587,https://www.openstreetmap.org/node/4362544587,,,,,"not a formal school (tutoring, driving, dance, ...)"
+school,school,,,,13.6941125,100.4354113,node/4382564137,https://www.openstreetmap.org/node/4382564137,,,,,no name
+office,telecommunication,,,,13.9438509,100.5750746,node/4454685489,https://www.openstreetmap.org/node/4454685489,,,,,no name
+school,school,กวดวิชาแอปโซลูทวัน,,,13.6871955,100.3427214,node/4529462987,https://www.openstreetmap.org/node/4529462987,,,,,"not a formal school (tutoring, driving, dance, ...)"
+school,school,,,,13.7902295,100.4804255,node/4763200930,https://www.openstreetmap.org/node/4763200930,,,ถนนสิรินธร,,no name
+office,government,,,,13.7682975,100.6088559,node/4783959926,https://www.openstreetmap.org/node/4783959926,,,,,no name
+office,company,,,,13.7436136,100.5709361,node/5328919021,https://www.openstreetmap.org/node/5328919021,,,Sukhumvit 31,,no name
+school,school,กวดวิชาทหารจักรดาวเสธเอส,,,13.8756846,100.5991403,node/5477075624,https://www.openstreetmap.org/node/5477075624,,,ถนนรามอินทรา,,"not a formal school (tutoring, driving, dance, ...)"
+mall,department_store,,,,13.837,100.5638757,node/5978029987,https://www.openstreetmap.org/node/5978029987,,,,,no name
+mall,department_store,,,,13.8365027,100.5512292,node/5978040185,https://www.openstreetmap.org/node/5978040185,,,,,no name
+office,yes,,,,13.921248,100.6841712,node/6015258019,https://www.openstreetmap.org/node/6015258019,,,,,no name
+office,yes,,,,13.9217197,100.6667722,node/6021247833,https://www.openstreetmap.org/node/6021247833,,,,,no name
+school,school,โรงเรียนดนตรีปางฝัน,,Pangfun School of Music,13.6913708,100.342251,node/6185392487,https://www.openstreetmap.org/node/6185392487,Pangfun J.,,ถนนเพชรเกษม 81 (ถนนมาเจริญ),,"not a formal school (tutoring, driving, dance, ...)"
+mall,department_store,,,,13.7654118,100.6534895,node/6261387094,https://www.openstreetmap.org/node/6261387094,,,,,no name
+office,estate_agent,,,,13.7433427,100.5072481,node/6267584485,https://www.openstreetmap.org/node/6267584485,,,,,no name
+office,government,,,,13.7114649,100.4992895,node/6398546485,https://www.openstreetmap.org/node/6398546485,,,,,no name
+school,school,,,,13.7154577,100.6284975,node/6447949591,https://www.openstreetmap.org/node/6447949591,,,,,no name
+school,school,,,,13.7186349,100.5830004,node/10115849017,https://www.openstreetmap.org/node/10115849017,,,,,no name
+school,school,Royal Symphony Music,,,13.7342958,100.545333,node/10581612348,https://www.openstreetmap.org/node/10581612348,,,ถนนสารสิน,,"not a formal school (tutoring, driving, dance, ...)"
+school,school,SanDee Language School,,SanDee Language School,13.7523802,100.5749634,node/10672142405,https://www.openstreetmap.org/node/10672142405,,,,,"not a formal school (tutoring, driving, dance, ...)"
+office,coworking,,,,13.7360096,100.5260662,node/11196391155,https://www.openstreetmap.org/node/11196391155,,,,,no name
+office,yes,,,,13.7208752,100.5258381,node/11337308069,https://www.openstreetmap.org/node/11337308069,,,,,no name
+school,school,,,,13.6712613,100.6039778,node/12120605989,https://www.openstreetmap.org/node/12120605989,,,,,no name
+office,yes,,,,13.7190788,100.5478909,node/12394254041,https://www.openstreetmap.org/node/12394254041,,,,,no name
+office,translator,,,,13.7772704,100.5599758,node/12624045302,https://www.openstreetmap.org/node/12624045302,,,,,no name
+office,office_building,,,,13.7395899,100.5475085,way/25829587,https://www.openstreetmap.org/way/25829587,,,,,no name
+mall,mall,,,,13.7330001,100.5302003,way/33071027,https://www.openstreetmap.org/way/33071027,,4,,,no name
+school,school,,,,13.6668315,100.6819368,way/44961702,https://www.openstreetmap.org/way/44961702,,,,,no name
+mall,mall,,,,13.8267307,100.5275958,way/101521052,https://www.openstreetmap.org/way/101521052,,,,,no name
+school,school,,,,13.726847,100.5644033,way/113113559,https://www.openstreetmap.org/way/113113559,,,,,no name
+school,school,,,,13.727306,100.5644086,way/113113560,https://www.openstreetmap.org/way/113113560,,,,,no name
+school,school,,,,13.7275692,100.5650256,way/113113563,https://www.openstreetmap.org/way/113113563,,,,,no name
+school,school,,,,13.726876,100.5647653,way/113113564,https://www.openstreetmap.org/way/113113564,,,,,no name
+school,school,,,,13.7271873,100.5641797,way/113113571,https://www.openstreetmap.org/way/113113571,,,,,no name
+school,school,,,,13.727751,100.5642773,way/113113572,https://www.openstreetmap.org/way/113113572,,,,,no name
+school,school,,,,13.7140173,100.6078126,way/113135459,https://www.openstreetmap.org/way/113135459,,,,,no name
+school,school,,,,13.7136803,100.6075382,way/113135460,https://www.openstreetmap.org/way/113135460,,,,,no name
+school,school,,,,13.7142316,100.607655,way/113135478,https://www.openstreetmap.org/way/113135478,,,,,no name
+school,university,,,,13.8105146,100.5608173,way/121199872,https://www.openstreetmap.org/way/121199872,,,,,no name
+office,office_building,,,,13.7268876,100.5314622,way/149949497,https://www.openstreetmap.org/way/149949497,,20,ถนนสีลม,,no name
+school,school,,,,13.7290757,100.6004594,way/155414507,https://www.openstreetmap.org/way/155414507,,,,,no name
+office,office_building,,,,13.7217287,100.5320708,way/156569418,https://www.openstreetmap.org/way/156569418,,,ถนนสาทรใต้,,no name
+office,office_building,,,,13.7209282,100.5295668,way/157070458,https://www.openstreetmap.org/way/157070458,,,ถนนสาทรใต้,,no name
+office,office_building,,,,13.7613654,100.566047,way/176298718,https://www.openstreetmap.org/way/176298718,,14,ถนนรัชดาภิเษก,,no name
+office,administrative,,,,13.762749,100.5079327,way/176755823,https://www.openstreetmap.org/way/176755823,,,Rajadamnern Nok Avenue,,no name
+office,office_building,,,,13.8285116,100.6234369,way/189514059,https://www.openstreetmap.org/way/189514059,,,,,no name
+office,office_building,,,,13.8282241,100.6233709,way/189514060,https://www.openstreetmap.org/way/189514060,,,,,no name
+office,office_building,,,,13.8285879,100.6235831,way/189514062,https://www.openstreetmap.org/way/189514062,,,,,no name
+office,office_building,,,,13.8281082,100.6245892,way/189514063,https://www.openstreetmap.org/way/189514063,,,,,no name
+office,office_building,,,,13.8278685,100.6236818,way/189514064,https://www.openstreetmap.org/way/189514064,,,,,no name
+office,office_building,,,,13.8283571,100.6235851,way/189514066,https://www.openstreetmap.org/way/189514066,,,,,no name
+office,office_building,,,,13.8283276,100.6239564,way/189514067,https://www.openstreetmap.org/way/189514067,,,,,no name
+office,office_building,,,,13.8284764,100.6232543,way/189514068,https://www.openstreetmap.org/way/189514068,,,,,no name
+office,office_building,,,,13.8695865,100.6476003,way/189515909,https://www.openstreetmap.org/way/189515909,,,,,no name
+office,office_building,,,,13.8695928,100.6478538,way/189515910,https://www.openstreetmap.org/way/189515910,,,,,no name
+office,office_building,,,,13.8697644,100.6476489,way/189515911,https://www.openstreetmap.org/way/189515911,,,,,no name
+office,office_building,,,,13.8696249,100.6473142,way/189515912,https://www.openstreetmap.org/way/189515912,,,,,no name
+office,office_building,,,,13.8701353,100.6477366,way/189515913,https://www.openstreetmap.org/way/189515913,,,,,no name
+office,office_building,,,,13.7878575,100.5357774,way/192361654,https://www.openstreetmap.org/way/192361654,,25,ถนนพระรามที่ 6,,no name
+office,office_building,,,,13.7463069,100.5437514,way/200742728,https://www.openstreetmap.org/way/200742728,,16,ถนนชิดลม,,no name
+office,office_building,,,,13.7273282,100.5326291,way/200890473,https://www.openstreetmap.org/way/200890473,,12,ถนนสีลม,,no name
+office,office_building,,,,13.7272869,100.531809,way/200980892,https://www.openstreetmap.org/way/200980892,,,,,no name
+office,office_building,,,,13.7276527,100.5330506,way/200980893,https://www.openstreetmap.org/way/200980893,,23,ถนนสีลม,,no name
+office,office_building,,,,13.7271658,100.5322281,way/200980898,https://www.openstreetmap.org/way/200980898,,,ถนนสีลม,,no name
+office,office_building,,,,13.8616471,100.6167851,way/216374329,https://www.openstreetmap.org/way/216374329,,,,,no name
+office,office_building,,,,13.8621765,100.6170095,way/221076402,https://www.openstreetmap.org/way/221076402,,,,,no name
+office,office_building,,,,13.7317754,100.522915,way/261501505,https://www.openstreetmap.org/way/261501505,,29,ถนนสี่พระยา,,no name
+office,office_building,,,,13.7198147,100.5567258,way/283789710,https://www.openstreetmap.org/way/283789710,,,ถนนพระรามที่ 4,,no name
+mall,mall,,,,13.7206947,100.584024,way/317216211,https://www.openstreetmap.org/way/317216211,,,,,no name
+school,school,,,,13.7156564,100.596564,way/318706315,https://www.openstreetmap.org/way/318706315,,,,,no name
+school,school,,,,13.7255462,100.594959,way/318953430,https://www.openstreetmap.org/way/318953430,,,,,no name
+office,office_building,,,,13.7249581,100.5389907,way/319082661,https://www.openstreetmap.org/way/319082661,,16,ถนนสาทรเหนือ,,no name
+office,office_building,,,,13.7416821,100.5421942,way/320709861,https://www.openstreetmap.org/way/320709861,,10,ซอยมหาดเล็กหลวง 1,,no name
+office,office_building,,,,13.7345879,100.5408531,way/321074221,https://www.openstreetmap.org/way/321074221,,,,,no name
+office,office_building,,,,13.7402535,100.5474593,way/327433425,https://www.openstreetmap.org/way/327433425,,,,,no name
+office,office_building,,,,13.7418976,100.5601954,way/330243430,https://www.openstreetmap.org/way/330243430,,,,,no name
+office,office_building,,,,13.7634535,100.5656641,way/331281104,https://www.openstreetmap.org/way/331281104,,6,ซอยรัชดาภิเษก 3 แยก 4,,no name
+school,school,,,,13.7189079,100.581403,way/331962489,https://www.openstreetmap.org/way/331962489,,,,,no name
+office,diplomatic,,,,13.7395828,100.5453138,way/331967737,https://www.openstreetmap.org/way/331967737,,,,,no name
+office,office_building,,,,13.7362043,100.5394902,way/331967741,https://www.openstreetmap.org/way/331967741,,22,ถนนราชดำริ,,no name
+office,office_building,,,,13.7432899,100.5448272,way/331967746,https://www.openstreetmap.org/way/331967746,,22,ถนนเพลินจิต,,no name
+office,office_building,,,,13.7431433,100.5457692,way/331967759,https://www.openstreetmap.org/way/331967759,,12,ถนนเพลินจิต,,no name
+office,office_building,,,,13.7425292,100.5500519,way/332658490,https://www.openstreetmap.org/way/332658490,,8,,,no name
+office,diplomatic,,,,13.7291863,100.5457187,way/332658502,https://www.openstreetmap.org/way/332658502,,,,,no name
+office,office_building,,,,13.7490749,100.5456023,way/332660363,https://www.openstreetmap.org/way/332660363,,13,,,no name
+office,office_building,,,,13.7490874,100.5451321,way/332660369,https://www.openstreetmap.org/way/332660369,,9,,,no name
+office,office_building,,,,13.7490862,100.5441421,way/332660407,https://www.openstreetmap.org/way/332660407,,24,,,no name
+office,office_building,,,,13.7491331,100.5460245,way/332660408,https://www.openstreetmap.org/way/332660408,,8,,,no name
+office,office_building,,,,13.7488712,100.5451595,way/332660413,https://www.openstreetmap.org/way/332660413,,8,,,no name
+office,office_building,,,,13.7456476,100.544629,way/332660414,https://www.openstreetmap.org/way/332660414,,22,ถนนชิดลม,,no name
+office,office_building,,,,13.7247943,100.53807,way/332671213,https://www.openstreetmap.org/way/332671213,,10,ถนนสาทรเหนือ,,no name
+office,office_building,,,,13.7253221,100.5337506,way/332851141,https://www.openstreetmap.org/way/332851141,,,,,no name
+office,office_building,,,,13.7252611,100.5191576,way/332853826,https://www.openstreetmap.org/way/332853826,,6,ถนนมเหสักข์,,no name
+office,office_building,,,,13.716822,100.5705929,way/333134170,https://www.openstreetmap.org/way/333134170,,27,ถนนพระรามที่ 4,,no name
+office,office_building,,,,13.758684,100.5352923,way/333176429,https://www.openstreetmap.org/way/333176429,,,ถนนพญาไท,,no name
+office,office_building,,,,13.7482536,100.5448675,way/333177987,https://www.openstreetmap.org/way/333177987,,3,ซอยสมคิด,,no name
+office,government,,,,13.7590858,100.5343295,way/333178339,https://www.openstreetmap.org/way/333178339,,,,,no name
+mall,mall,,,,13.7473858,100.5079641,way/333223549,https://www.openstreetmap.org/way/333223549,,,,,no name
+school,school,,,,13.7415309,100.5655754,way/340736803,https://www.openstreetmap.org/way/340736803,,,,,no name
+mall,mall,,,,13.7425937,100.5676215,way/341153128,https://www.openstreetmap.org/way/341153128,,,,,no name
+mall,mall,,,,13.7424608,100.5673496,way/341154446,https://www.openstreetmap.org/way/341154446,,,,,no name
+office,office_building,,,,13.7368172,100.5521102,way/341549962,https://www.openstreetmap.org/way/341549962,,7,ซอยสุขุมวิท 2,,no name
+office,office_building,,,,13.7219651,100.5349849,way/343085478,https://www.openstreetmap.org/way/343085478,,20,,,no name
+school,school,Silom Thai Cooking school,,Silom Thai Cooking school,13.7226512,100.5244448,way/347928249,https://www.openstreetmap.org/way/347928249,,,"Silom Soi 13, Silom Road Bangrak",http://www.bangkokthaicooking.com,"not a formal school (tutoring, driving, dance, ...)"
+office,government,,,,13.7686852,100.5059275,way/348357820,https://www.openstreetmap.org/way/348357820,,,,,no name
+office,government,,,,13.7772694,100.5255184,way/348423325,https://www.openstreetmap.org/way/348423325,,,,,no name
+office,office_building,,,,13.7336636,100.5254025,way/356186779,https://www.openstreetmap.org/way/356186779,,18,ถนนพระรามที่ 4,,no name
+office,office_building,,,,13.7465071,100.5221071,way/356188795,https://www.openstreetmap.org/way/356188795,,,,,no name
+office,telecommunication,,,,13.7113708,100.3966143,way/365165218,https://www.openstreetmap.org/way/365165218,,,,,no name
+office,government,,,,13.71138,100.4003023,way/365167254,https://www.openstreetmap.org/way/365167254,,,,,no name
+office,government,,,,13.7108952,100.4001147,way/365167255,https://www.openstreetmap.org/way/365167255,,,,,no name
+office,office_building,,,,13.764668,100.567761,way/368637428,https://www.openstreetmap.org/way/368637428,,,ถนนรัชดาภิเษก,,no name
+office,office_building,,,,13.7851692,100.5755669,way/369335004,https://www.openstreetmap.org/way/369335004,,,,,no name
+school,school,,,,13.7242246,100.4691589,way/375807121,https://www.openstreetmap.org/way/375807121,,,,,no name
+office,yes,,,,13.7074583,100.3780053,way/376622975,https://www.openstreetmap.org/way/376622975,,,,,no name
+office,yes,,,,13.7076937,100.3752188,way/376626086,https://www.openstreetmap.org/way/376626086,,,,,no name
+mall,mall,,,,13.6398302,100.5012359,way/378153793,https://www.openstreetmap.org/way/378153793,,,,,no name
+office,government,,,,13.8377966,100.5724859,way/397488313,https://www.openstreetmap.org/way/397488313,,,,,no name
+office,office_building,,,,13.7209886,100.530151,way/443639538,https://www.openstreetmap.org/way/443639538,,,,,no name
+office,government,,,,13.7046803,100.3491355,way/456882015,https://www.openstreetmap.org/way/456882015,,,,,no name
+office,government,,,,13.7019404,100.3356922,way/456886505,https://www.openstreetmap.org/way/456886505,,,,,no name
+office,government,,,,13.7020471,100.3357594,way/456886506,https://www.openstreetmap.org/way/456886506,,,,,no name
+school,school,,,,13.5932046,100.4493401,way/503530335,https://www.openstreetmap.org/way/503530335,,,,,no name
+office,office_building,,,,13.7529339,100.6448596,way/526495395,https://www.openstreetmap.org/way/526495395,,,,,no name
+office,office_building,,,,13.752513,100.6449688,way/526495396,https://www.openstreetmap.org/way/526495396,,,,,no name
+office,office_building,,,,13.7525427,100.6444216,way/526495398,https://www.openstreetmap.org/way/526495398,,,,,no name
+office,office_building,,,,13.7529187,100.6451952,way/526495399,https://www.openstreetmap.org/way/526495399,,,ศรีนครินทร์,,no name
+office,office_building,,,,13.7531957,100.6450366,way/526495401,https://www.openstreetmap.org/way/526495401,,,,,no name
+office,office_building,,,,13.6986226,100.6038714,way/533992763,https://www.openstreetmap.org/way/533992763,,,,,no name
+office,office_building,,,,13.7451403,100.5444323,way/538798647,https://www.openstreetmap.org/way/538798647,,12,,,no name
+office,association,,,,13.7696469,100.5069386,way/542888868,https://www.openstreetmap.org/way/542888868,,,,,no name
+office,yes,,,,13.7701542,100.505723,way/544524375,https://www.openstreetmap.org/way/544524375,,,,,no name
+office,government,,,,13.7681378,100.5060137,way/544534271,https://www.openstreetmap.org/way/544534271,,,,,no name
+office,government,,,,13.7686808,100.5053363,way/550400494,https://www.openstreetmap.org/way/550400494,,,,,no name
+office,company,,,,13.7933864,100.6704521,way/558688959,https://www.openstreetmap.org/way/558688959,,,,,no name
+school,school,,,,13.7961338,100.5950253,way/560270164,https://www.openstreetmap.org/way/560270164,,,,,no name
+office,government,,,,13.8512918,100.5819007,way/589579464,https://www.openstreetmap.org/way/589579464,,,,,no name
+school,school,,,,13.7418199,100.6751906,way/608955584,https://www.openstreetmap.org/way/608955584,,,,,no name
+school,school,,,,13.7207701,100.5926132,way/612473659,https://www.openstreetmap.org/way/612473659,,,,,no name
+office,newspaper,,,,13.7117832,100.5578457,way/613455556,https://www.openstreetmap.org/way/613455556,,,,,no name
+office,newspaper,,,,13.7118593,100.5581535,way/613455557,https://www.openstreetmap.org/way/613455557,,,,,no name
+office,newspaper,,,,13.7119855,100.5586031,way/613455558,https://www.openstreetmap.org/way/613455558,,10,,,no name
+office,newspaper,,,,13.7117741,100.5585316,way/613455559,https://www.openstreetmap.org/way/613455559,,,,,no name
+office,yes,,,,13.7887967,100.6767548,way/625505241,https://www.openstreetmap.org/way/625505241,,,,,no name
+office,yes,,,,13.7742336,100.7064309,way/626408816,https://www.openstreetmap.org/way/626408816,,,,,no name
+office,yes,,,,13.7923061,100.6811604,way/626548006,https://www.openstreetmap.org/way/626548006,,,,,no name
+office,yes,,,,13.7933622,100.6811014,way/626548007,https://www.openstreetmap.org/way/626548007,,,,,no name
+office,yes,,,,13.7719605,100.7080248,way/626837663,https://www.openstreetmap.org/way/626837663,,,,,no name
+office,yes,,,,13.7919621,100.5763613,way/635566323,https://www.openstreetmap.org/way/635566323,,,,,no name
+office,yes,,,,13.7392667,100.517931,way/664016873,https://www.openstreetmap.org/way/664016873,,,,,no name
+office,yes,,,,13.6855702,100.6109861,way/712650468,https://www.openstreetmap.org/way/712650468,,10,,,no name
+office,office_building,,,,13.7879246,100.5350809,way/792829050,https://www.openstreetmap.org/way/792829050,,,ถนนพระรามที่ 6,,no name
+office,office_building,,,,13.7555213,100.5093524,way/897449095,https://www.openstreetmap.org/way/897449095,,,,,no name
+school,kindergarten,,,,13.8223603,100.5962201,way/956318128,https://www.openstreetmap.org/way/956318128,,,,,no name
+office,yes,,,,13.7633385,100.4776758,way/1020820855,https://www.openstreetmap.org/way/1020820855,,,,,no name
+office,office_building,,,,13.7412435,100.5084809,way/1021446895,https://www.openstreetmap.org/way/1021446895,,,,,no name
+office,yes,,,,13.757405,100.5428854,way/1022245028,https://www.openstreetmap.org/way/1022245028,,,,,no name
+office,office_building,,,,13.7169142,100.5892683,way/1036797802,https://www.openstreetmap.org/way/1036797802,,,,,no name
+mall,mall,,,,13.7283834,100.5810659,way/1040727945,https://www.openstreetmap.org/way/1040727945,,,,,no name
+office,security,,,,13.6634306,100.6838785,way/1043394516,https://www.openstreetmap.org/way/1043394516,,,,,no name
+office,office_building,,,,13.6902381,100.5059894,way/1054012742,https://www.openstreetmap.org/way/1054012742,,5,ถนนพระรามที่ 3,,no name
+office,company,,,,13.6840238,100.6001928,way/1055041402,https://www.openstreetmap.org/way/1055041402,,,ซอยสุุขุมวิท 66/1,,no name
+office,company,,,,13.6839969,100.6001069,way/1055041403,https://www.openstreetmap.org/way/1055041403,,,ซอยสุุขุมวิท 66/1,,no name
+office,yes,,,,13.744556,100.441718,way/1057078012,https://www.openstreetmap.org/way/1057078012,,,,,no name
+office,company,,,,13.6822669,100.6008152,way/1059240138,https://www.openstreetmap.org/way/1059240138,,,,,no name
+office,company,,,,13.6821393,100.6010849,way/1059240139,https://www.openstreetmap.org/way/1059240139,,,,,no name
+school,kindergarten,,,,13.7275094,100.550781,way/1100619608,https://www.openstreetmap.org/way/1100619608,,,,,no name
+office,office_building,,,,13.7339537,100.5168422,way/1103434654,https://www.openstreetmap.org/way/1103434654,,,,,no name
+office,office_building,,,,13.7335645,100.5167334,way/1103434655,https://www.openstreetmap.org/way/1103434655,,,,,no name
+office,office_building,,,,13.7334831,100.5167425,way/1103434656,https://www.openstreetmap.org/way/1103434656,,,,,no name
+office,yes,,,,13.7348172,100.516292,way/1103434664,https://www.openstreetmap.org/way/1103434664,,,,,no name
+office,yes,,,,13.7350342,100.5162298,way/1103434669,https://www.openstreetmap.org/way/1103434669,,,,,no name
+office,yes,,,,13.7354529,100.5163334,way/1103434671,https://www.openstreetmap.org/way/1103434671,,,,,no name
+office,yes,,,,13.7356744,100.5168747,way/1103434676,https://www.openstreetmap.org/way/1103434676,,,,,no name
+office,yes,,,,13.7362017,100.5166018,way/1103434679,https://www.openstreetmap.org/way/1103434679,,,,,no name
+office,yes,,,,13.736559,100.5161231,way/1103434681,https://www.openstreetmap.org/way/1103434681,,,,,no name
+office,yes,,,,13.7367874,100.5161087,way/1103434683,https://www.openstreetmap.org/way/1103434683,,,,,no name
+office,yes,,,,13.7364896,100.5173741,way/1103434701,https://www.openstreetmap.org/way/1103434701,,,,,no name
+office,yes,,,,13.7349384,100.5171539,way/1103434703,https://www.openstreetmap.org/way/1103434703,,,,,no name
+office,company,,,,13.734436,100.5169498,way/1103434710,https://www.openstreetmap.org/way/1103434710,,,,,no name
+office,yes,,,,13.7228548,100.5221135,way/1103683325,https://www.openstreetmap.org/way/1103683325,,,,,no name
+office,yes,,,,13.7229118,100.5224522,way/1103683326,https://www.openstreetmap.org/way/1103683326,,,,,no name
+office,government,,,,13.6671331,100.6052296,way/1104556619,https://www.openstreetmap.org/way/1104556619,,,,,no name
+office,security,,,,13.6629328,100.6840459,way/1111952271,https://www.openstreetmap.org/way/1111952271,,,,,no name
+office,yes,,,,13.7925233,100.6817713,way/1120694753,https://www.openstreetmap.org/way/1120694753,,,,,no name
+office,it,,,,13.786918,100.6640615,way/1120925349,https://www.openstreetmap.org/way/1120925349,,,,,no name
+office,yes,,,,13.7762519,100.6703265,way/1122049561,https://www.openstreetmap.org/way/1122049561,,,,,no name
+office,yes,,,,13.8076366,100.6614368,way/1125611776,https://www.openstreetmap.org/way/1125611776,,,,,no name
+office,yes,,,,13.8072996,100.6615127,way/1125611777,https://www.openstreetmap.org/way/1125611777,,,,,no name
+office,yes,,,,13.806944,100.6615834,way/1125611778,https://www.openstreetmap.org/way/1125611778,,,,,no name
+office,yes,,,,13.7897045,100.4720434,way/1135409117,https://www.openstreetmap.org/way/1135409117,,,,,no name
+office,government,,,,13.7313843,100.5139386,way/1157161929,https://www.openstreetmap.org/way/1157161929,,,,,no name
+office,office_building,,,,13.7530578,100.64063,way/1178509939,https://www.openstreetmap.org/way/1178509939,,4,ถนนหัวหมาก,,no name
+office,yes,,,,13.7644256,100.5849401,way/1183690000,https://www.openstreetmap.org/way/1183690000,,,,,no name
+office,consulting,,,,13.7666008,100.6377614,way/1194336440,https://www.openstreetmap.org/way/1194336440,,,,,no name
+school,kindergarten,,,,13.7135667,100.5699058,way/1200830747,https://www.openstreetmap.org/way/1200830747,,,,,no name
+office,office_building,,,,13.7239194,100.5199727,way/1214129151,https://www.openstreetmap.org/way/1214129151,,,,,no name
+office,office_building,,,,13.7227178,100.5208131,way/1214174788,https://www.openstreetmap.org/way/1214174788,,8,,,no name
+office,office_building,,,,13.7224036,100.5208696,way/1215337211,https://www.openstreetmap.org/way/1215337211,,6,,,no name
+office,office_building,,,,13.7224552,100.5210407,way/1215337218,https://www.openstreetmap.org/way/1215337218,,10,,,no name
+office,yes,,,,13.6960365,100.5342135,way/1216842299,https://www.openstreetmap.org/way/1216842299,,5,,,no name
+office,office_building,,,,13.715507,100.5330715,way/1217271687,https://www.openstreetmap.org/way/1217271687,,9,ซอยนราธิวาสราชนครินทร์ 10,,no name
+office,office_building,,,,13.715725,100.5329463,way/1217271739,https://www.openstreetmap.org/way/1217271739,,7rr,,,no name
+office,office_building,,,,13.7158898,100.5336485,way/1217408310,https://www.openstreetmap.org/way/1217408310,,4,,,no name
+office,yes,,,,13.716682,100.5337052,way/1217736339,https://www.openstreetmap.org/way/1217736339,,7,ซอยนราธิวาสราชนครินทร์ 15,,no name
+office,yes,,,,13.7170625,100.5395658,way/1217856034,https://www.openstreetmap.org/way/1217856034,,6,,,no name
+office,yes,,,,13.7134613,100.4595448,way/1217965182,https://www.openstreetmap.org/way/1217965182,,,,,no name
+office,office_building,,,,13.7204607,100.5392795,way/1219963248,https://www.openstreetmap.org/way/1219963248,,5,ซอยสวนพลู 6,,no name
+office,office_building,,,,13.7345886,100.5389553,way/1220061838,https://www.openstreetmap.org/way/1220061838,,,ถนนสารสิน,,no name
+office,yes,,,,13.7219749,100.5367974,way/1220332109,https://www.openstreetmap.org/way/1220332109,,4,ซอยนราธิวาสราชนครินทร์ 7,,no name
+office,office_building,,,,13.7224932,100.5347443,way/1220348108,https://www.openstreetmap.org/way/1220348108,,18,ถนนสาทรใต้,,no name
+office,office_building,,,,13.7248609,100.5385864,way/1221375788,https://www.openstreetmap.org/way/1221375788,,29,ถนนสาทรเหนือ,https://kronossathorn.com,no name
+office,company,,,,13.8548307,100.6412586,way/1221389726,https://www.openstreetmap.org/way/1221389726,,,,,no name
+office,yes,,,,13.7085009,100.5460617,way/1222682893,https://www.openstreetmap.org/way/1222682893,,3,ซอยอมร,,no name
+office,office_building,,,,13.7414045,100.5552523,way/1222766566,https://www.openstreetmap.org/way/1222766566,,34,,,no name
+office,yes,,,,13.7269523,100.5391303,way/1224973551,https://www.openstreetmap.org/way/1224973551,,6,ซอยศาลาแดง 1/1,,no name
+office,office_building,,,,13.7017012,100.5416905,way/1225006738,https://www.openstreetmap.org/way/1225006738,,6,,,no name
+office,office_building,,,,13.7256445,100.541001,way/1230812484,https://www.openstreetmap.org/way/1230812484,,16,ถนนสาทรเหนือ,,no name
+office,office_building,,,,13.7260256,100.5427718,way/1234517945,https://www.openstreetmap.org/way/1234517945,,14,ถนนสาทรเหนือ,,no name
+office,office_building,,,,13.7259677,100.5315494,way/1234814002,https://www.openstreetmap.org/way/1234814002,,10,ซอยสีลม 3,,no name
+office,company,,,,13.7318987,100.5141756,way/1234957885,https://www.openstreetmap.org/way/1234957885,,,ซอยโยธา 1,,no name
+office,office_building,,,,13.7238208,100.5168947,way/1236058489,https://www.openstreetmap.org/way/1236058489,,40,ถนนเจริญกรุง,,no name
+office,office_building,,,,13.7268926,100.5310278,way/1236763760,https://www.openstreetmap.org/way/1236763760,,6,ซอยสีลม 3,,no name
+office,office_building,,,,13.6989603,100.5966313,way/1240699668,https://www.openstreetmap.org/way/1240699668,,,,,no name
+office,office_building,,,,13.6989511,100.5968762,way/1240699669,https://www.openstreetmap.org/way/1240699669,,,,,no name
+office,security,,,,13.8423428,100.5762008,way/1242431138,https://www.openstreetmap.org/way/1242431138,,,,,no name
+office,estate_agent,,,,13.5266952,100.4200758,way/1248802952,https://www.openstreetmap.org/way/1248802952,,,,,no name
+office,office_building,,,,13.777003,100.5442919,way/1250752797,https://www.openstreetmap.org/way/1250752797,,31,ถนนพหลโยธิน,,no name
+office,security,,,,13.7250225,100.5771319,way/1251724244,https://www.openstreetmap.org/way/1251724244,,,,,no name
+office,security,,,,13.7247519,100.5770777,way/1251724245,https://www.openstreetmap.org/way/1251724245,,,,,no name
+office,office_building,,,,13.7407896,100.5631183,way/1256101767,https://www.openstreetmap.org/way/1256101767,,7,ซอยสุขุมวิท 23,https://bangkok-addicions.com,no name
+office,office_building,,,,13.8065758,100.520734,way/1263260609,https://www.openstreetmap.org/way/1263260609,,,ถนนประชาราษฎร์ สาย 2,,no name
+mall,department_store,,,,13.7252517,100.4933794,way/1271219610,https://www.openstreetmap.org/way/1271219610,,,,,no name
+office,office_building,,,,13.7368217,100.5523703,way/1288203586,https://www.openstreetmap.org/way/1288203586,,,,,no name
+office,company,,,,13.733969,100.5716064,way/1304981757,https://www.openstreetmap.org/way/1304981757,,,,,no name
+office,yes,,,,13.7317832,100.5156327,way/1305008502,https://www.openstreetmap.org/way/1305008502,,3,,,no name
+office,yes,,,,13.7311076,100.5158078,way/1305010061,https://www.openstreetmap.org/way/1305010061,,,ถนนเจริญกรุง,,no name
+mall,mall,,,,13.6650104,100.4426225,way/1316341572,https://www.openstreetmap.org/way/1316341572,,,,,no name
+office,yes,,,,13.6709436,100.4488326,way/1316843567,https://www.openstreetmap.org/way/1316843567,,,,,no name
+office,yes,,,,13.6578653,100.4373857,way/1317808145,https://www.openstreetmap.org/way/1317808145,,,,,no name
+office,security,,,,13.6679306,100.4335384,way/1318081512,https://www.openstreetmap.org/way/1318081512,,,,,no name
+office,office_building,,,,13.6683007,100.4332486,way/1318081526,https://www.openstreetmap.org/way/1318081526,,,,,no name
+office,office_building,,,,13.6689597,100.4339351,way/1318081533,https://www.openstreetmap.org/way/1318081533,,,,,no name
+office,office_building,,,,13.6686409,100.4340772,way/1318081534,https://www.openstreetmap.org/way/1318081534,,,,,no name
+office,office_building,,,,13.6821962,100.4761577,way/1318346570,https://www.openstreetmap.org/way/1318346570,,,,,no name
+office,office_building,,,,13.670972,100.4546081,way/1320610262,https://www.openstreetmap.org/way/1320610262,,,,,no name
+office,office_building,,,,13.7421679,100.5500044,way/1322829982,https://www.openstreetmap.org/way/1322829982,,10,ซอยร่วมฤดี,,no name
+office,office_building,,,,13.6847097,100.4959767,way/1332823733,https://www.openstreetmap.org/way/1332823733,,,,,no name
+office,office_building,,,,13.6847246,100.4958362,way/1332823734,https://www.openstreetmap.org/way/1332823734,,,,,no name
+office,office_building,,,,13.6842352,100.4919263,way/1333179975,https://www.openstreetmap.org/way/1333179975,,,,,no name
+office,office_building,,,,13.7395305,100.5505227,way/1333483249,https://www.openstreetmap.org/way/1333483249,,,ซอยร่วมฤดี 1,,no name
+office,office_building,,,,13.6509524,100.4887189,way/1333533904,https://www.openstreetmap.org/way/1333533904,,1,,,no name
+office,yes,,,,13.7561074,100.570363,way/1334209841,https://www.openstreetmap.org/way/1334209841,,12,ถนนพระราม 9,,no name
+office,office_building,,,,13.6562241,100.498802,way/1335682807,https://www.openstreetmap.org/way/1335682807,,,,,no name
+office,office_building,,,,13.7575253,100.5702328,way/1339863640,https://www.openstreetmap.org/way/1339863640,,6,ซอยพระราม 9 ซอย 7,,no name
+office,office_building,,,,13.7568136,100.5701663,way/1339863641,https://www.openstreetmap.org/way/1339863641,,6,ซอยพระราม 9 ซอย 7,,no name
+office,office_building,,,,13.7605237,100.5679583,way/1339874512,https://www.openstreetmap.org/way/1339874512,,,,,no name
+office,office_building,,,,13.7602053,100.5678595,way/1339874513,https://www.openstreetmap.org/way/1339874513,,,,,no name
+office,office_building,,,,13.7600465,100.5667701,way/1339874514,https://www.openstreetmap.org/way/1339874514,,,ถนนรัชดาภิเษก,,no name
+office,office_building,,,,13.7587835,100.5703499,way/1339874552,https://www.openstreetmap.org/way/1339874552,,5,ซอยพระราม 9 ซอย 7,,no name
+office,office_building,,,,13.7591317,100.5705726,way/1339874570,https://www.openstreetmap.org/way/1339874570,,5,ซอยทวีมิตร 13,,no name
+office,office_building,,,,13.8239244,100.5329368,way/1343916152,https://www.openstreetmap.org/way/1343916152,,,ถนนกรุงเทพ-นนทบุรี,,no name
+school,school,,,,13.7971032,100.5737099,way/1348158696,https://www.openstreetmap.org/way/1348158696,,,,,no name
+office,office_building,,,,13.7164476,100.552172,way/1349550342,https://www.openstreetmap.org/way/1349550342,,5,ซอยเชื้อเพลิง 4,,no name
+school,kindergarten,,,,13.7786958,100.402463,way/1353216482,https://www.openstreetmap.org/way/1353216482,,,,,no name
+office,company,,,,13.695361,100.6736753,way/1359356546,https://www.openstreetmap.org/way/1359356546,,,,,no name
+office,company,,,,13.6953968,100.6739122,way/1359356547,https://www.openstreetmap.org/way/1359356547,,,,,no name
+office,company,,,,13.6948628,100.6740017,way/1359356548,https://www.openstreetmap.org/way/1359356548,,,,,no name
+office,company,,,,13.6948177,100.6737663,way/1359356549,https://www.openstreetmap.org/way/1359356549,,,,,no name
+office,company,,,,13.6942907,100.6738414,way/1359356550,https://www.openstreetmap.org/way/1359356550,,,,,no name
+office,company,,,,13.6943258,100.674071,way/1359356551,https://www.openstreetmap.org/way/1359356551,,,,,no name
+office,company,,,,13.6933245,100.6739546,way/1359356552,https://www.openstreetmap.org/way/1359356552,,,,,no name
+office,company,,,,13.6933606,100.6742159,way/1359356553,https://www.openstreetmap.org/way/1359356553,,,,,no name
+office,security,,,,13.6740248,100.4416291,way/1361344244,https://www.openstreetmap.org/way/1361344244,,,,,no name
+office,property_management,,,,13.6742422,100.4413613,way/1361344246,https://www.openstreetmap.org/way/1361344246,,,,,no name
+office,office_building,,,,13.7744425,100.5544359,way/1362546357,https://www.openstreetmap.org/way/1362546357,,,ถนนวิภาวดีรังสิต,,no name
+office,insurance,,,,13.7758561,100.5604993,way/1363409144,https://www.openstreetmap.org/way/1363409144,,7,,,no name
+office,government,,,,13.7646678,100.5503481,way/1364058026,https://www.openstreetmap.org/way/1364058026,,,,,no name
+office,government,,,,13.7639492,100.5507357,way/1364058027,https://www.openstreetmap.org/way/1364058027,,,,,no name
+office,security,,,,13.6642802,100.4342235,way/1364915505,https://www.openstreetmap.org/way/1364915505,,,,,no name
+office,government,,,,13.7686878,100.5513328,way/1365548252,https://www.openstreetmap.org/way/1365548252,,,ถนนมิตรไมตรี,https://traffic.bangkok.go.th,no name
+school,school,,,,13.6908869,100.4557882,way/1372817098,https://www.openstreetmap.org/way/1372817098,,,,,no name
+office,government,,,,13.7826768,100.5381682,way/1373238511,https://www.openstreetmap.org/way/1373238511,,,,,no name
+office,government,,,,13.7849084,100.5414887,way/1374648063,https://www.openstreetmap.org/way/1374648063,,,,,no name
+office,government,,,,13.7853762,100.5408857,way/1374648065,https://www.openstreetmap.org/way/1374648065,,,,,no name
+office,office_building,,,,13.7841322,100.5598208,way/1381119436,https://www.openstreetmap.org/way/1381119436,,6,ถนนวิภาวดีรังสิต,,no name
+school,college,,,,13.8189235,100.5373692,way/1384673135,https://www.openstreetmap.org/way/1384673135,,,,,no name
+office,office_building,,,,13.6819461,100.5457564,way/1388274067,https://www.openstreetmap.org/way/1388274067,,9,ถนนนนทรี,,no name
+office,yes,,,,13.763653,100.5623396,way/1388316548,https://www.openstreetmap.org/way/1388316548,,7,ซอยรัชดาภิเษก 3 แยก 14,,no name
+office,office_building,,,,13.7673185,100.5622215,way/1414403588,https://www.openstreetmap.org/way/1414403588,,6,,,no name
+office,office_building,,,,13.7635171,100.5469733,way/1414465482,https://www.openstreetmap.org/way/1414465482,,,ถนนดินแดง,,no name
+office,office_building,,,,13.7631621,100.5610036,way/1417695843,https://www.openstreetmap.org/way/1417695843,,5,ซอยประชาสงเคราะห์ 2 แยก 15,,no name
+school,school,,,,13.7794336,100.5152269,way/1418628953,https://www.openstreetmap.org/way/1418628953,,,,,no name
+office,coworking,,,,13.7306881,100.7889377,way/1426865601,https://www.openstreetmap.org/way/1426865601,,,,,no name
+office,office_building,,,,13.7769888,100.5453942,way/1448695332,https://www.openstreetmap.org/way/1448695332,,6,ซอยพหลโยธิน 2,,no name
+office,office_building,,,,13.7809391,100.5458459,way/1449667325,https://www.openstreetmap.org/way/1449667325,,18,ถนนพหลโยธิน,,no name
+school,school,,,,13.759192,100.4332823,way/1461597912,https://www.openstreetmap.org/way/1461597912,,,,,no name
+school,kindergarten,Kensington Learning Space,,Kensington Learning Space,13.7557153,100.4492296,way/1463430818,https://www.openstreetmap.org/way/1463430818,,,,,"not a formal school (tutoring, driving, dance, ...)"
+mall,mall,,,,13.8965827,100.6083732,way/1463973282,https://www.openstreetmap.org/way/1463973282,,2,,,no name
+school,school,,,,13.9066923,100.6194507,way/1464127072,https://www.openstreetmap.org/way/1464127072,,,,,no name
+office,security,,,,13.8140906,100.6555637,way/1473337171,https://www.openstreetmap.org/way/1473337171,,,,,no name
+office,security,,,,13.8243127,100.6516955,way/1474038328,https://www.openstreetmap.org/way/1474038328,,,,,no name
+school,school,,,,13.7441262,100.3943674,way/1483261732,https://www.openstreetmap.org/way/1483261732,,,,,no name
+school,kindergarten,,,,13.7197428,100.5759346,way/1489073552,https://www.openstreetmap.org/way/1489073552,,,,,no name
+school,kindergarten,,,,13.7196956,100.5774599,way/1489073557,https://www.openstreetmap.org/way/1489073557,,,,,no name
+mall,mall,,,,13.8291576,100.6271372,way/1493003770,https://www.openstreetmap.org/way/1493003770,,,,,no name
+office,office_building,,,,13.710946,100.5759893,way/1499918482,https://www.openstreetmap.org/way/1499918482,,,,,no name
+school,school,,,,13.7794333,100.3447249,way/1529988036,https://www.openstreetmap.org/way/1529988036,,,,,no name
+office,office_building,,,,13.8045676,100.5375498,way/1548367093,https://www.openstreetmap.org/way/1548367093,,,,,no name
+office,office_building,,,,13.8057038,100.5372122,way/1548367100,https://www.openstreetmap.org/way/1548367100,,,,,no name
+office,office_building,,,,13.8039875,100.5363687,way/1548367111,https://www.openstreetmap.org/way/1548367111,,,,,no name
+school,school,,,,13.7442435,100.4592578,way/1556492840,https://www.openstreetmap.org/way/1556492840,,,,,no name
+school,school,,,,13.7598849,100.7317094,way/1564862350,https://www.openstreetmap.org/way/1564862350,,,,,no name
+office,company,,,,13.7489785,100.5127533,way/1565835408,https://www.openstreetmap.org/way/1565835408,,5,ถนนยุคล 1,,no name
+office,foundation,,,,13.8516109,100.8605099,way/1566561627,https://www.openstreetmap.org/way/1566561627,,,,,no name
+mall,department_store,,,,13.8410215,100.6615741,way/1570125593,https://www.openstreetmap.org/way/1570125593,,,,,no name
+office,office_building,,,,13.8590099,100.6342423,way/1577769705,https://www.openstreetmap.org/way/1577769705,,,,,no name
+school,school,,,,13.7770249,100.7378447,relation/21497212,https://www.openstreetmap.org/relation/21497212,,,,,no name
+office,company,สำนักงานใหญ่ โลตัส,สำนักงานใหญ่ โลตัส,Lotus's Headquarters,13.8253218,100.6586754,way/157042388,https://www.openstreetmap.org/way/157042388,,,,,duplicate within 300 m
+office,office_building,บริษัท ปตท. จำกัด(มหาชน),บริษัท ปตท. จำกัด(มหาชน),PTT Public Company Limited,13.817996,100.557784,way/176304627,https://www.openstreetmap.org/way/176304627,,,,,duplicate within 300 m
+office,office_building,บริษัท ปตท. จำกัด(มหาชน),บริษัท ปตท. จำกัด(มหาชน),PTT Public Company Limited,13.8171137,100.5578218,way/176304628,https://www.openstreetmap.org/way/176304628,,,,,duplicate within 300 m
+office,office_building,บริษัท ปตท. จำกัด(มหาชน),บริษัท ปตท. จำกัด(มหาชน),PTT Public Company Limited,13.8172856,100.5571935,way/176304629,https://www.openstreetmap.org/way/176304629,,,,,duplicate within 300 m
+mall,mall,Terminal 21,,,13.7379237,100.5604208,way/445167456,https://www.openstreetmap.org/way/445167456,,,ถนนสุขุมวิท,,duplicate within 300 m
+mall,mall,วีมาร์เก็ต,,V Market,13.7568686,100.7979574,way/503372081,https://www.openstreetmap.org/way/503372081,,,Chalong Krung 33 Alley,,duplicate within 300 m
+mall,mall,วีมาร์เก็ต,,V Market,13.7571237,100.7973935,way/503372084,https://www.openstreetmap.org/way/503372084,,,Chalong Krung 33 Alley,,duplicate within 300 m
+office,government,อาคารศูนย์วิจัยและฝึกอบรม (กริต สามะพุทธิ),,,13.8489445,100.5777493,way/589797921,https://www.openstreetmap.org/way/589797921,,,,,duplicate within 300 m
+office,government,อาคารอนุสรณ์กรมป่าไม้ 100 ปี (ไพโรจน์ สุวรรณกร),,,13.8488307,100.5782017,way/589797931,https://www.openstreetmap.org/way/589797931,,,,,duplicate within 300 m
+office,yes,Amway,,,13.7669011,100.6540452,way/626805057,https://www.openstreetmap.org/way/626805057,,,,,duplicate within 300 m
+office,newspaper,บริษัท หนังสือพิมพ์สากล จำกัด,บริษัท หนังสือพิมพ์สากล จำกัด,Universal Press Company Limited,13.7474278,100.4974828,way/660086135,https://www.openstreetmap.org/way/660086135,,3,ถนนเจริญกรุง,,duplicate within 300 m
+office,company,สำนักงานใหญ่ โลตัส,สำนักงานใหญ่ โลตัส,Lotus's Headquarters,13.8263515,100.6583564,way/1126010576,https://www.openstreetmap.org/way/1126010576,,,,,duplicate within 300 m
+office,company,สำนักงานใหญ่ โลตัส,สำนักงานใหญ่ โลตัส,Lotus's Headquarters,13.8264278,100.6595736,way/1126010577,https://www.openstreetmap.org/way/1126010577,,,,,duplicate within 300 m
+office,office_building,The Ninth Tower,,,13.759336,100.5681942,way/1339874483,https://www.openstreetmap.org/way/1339874483,,34,,,duplicate within 300 m
+office,government,กองการพัสดุ,กองการพัสดุ,,13.7603758,100.5244468,way/1387749225,https://www.openstreetmap.org/way/1387749225,,,,,duplicate within 300 m
+office,government,กองการพัสดุ,กองการพัสดุ,,13.7601614,100.5244235,way/1387749226,https://www.openstreetmap.org/way/1387749226,,,,,duplicate within 300 m
+office,government,กองการเงินและบัญชี,กองการเงินและบัญชี,,13.7610003,100.5241226,way/1387749235,https://www.openstreetmap.org/way/1387749235,,,,,duplicate within 300 m
+office,government,สำนักเครื่องกลและสื่อสาร,สำนักเครื่องกลและสื่อสาร,,13.7589405,100.5262255,way/1387755595,https://www.openstreetmap.org/way/1387755595,,,,,duplicate within 300 m
+office,government,สำนักเครื่องกลและสื่อสาร,สำนักเครื่องกลและสื่อสาร,,13.7588498,100.5270565,way/1387755600,https://www.openstreetmap.org/way/1387755600,,,,,duplicate within 300 m
+office,company,ห้างหุ้นส่วนจำกัด โอ้วเฮียบเซ้งเฮง,ห้างหุ้นส่วนจำกัด โอ้วเฮียบเซ้งเฮง,,13.7355471,100.5139324,way/1437085201,https://www.openstreetmap.org/way/1437085201,,6,ถนนเจริญกรุง,,duplicate within 300 m
+office,company,บริษัท เอ็ช.ที. (กรุงเทพฯ) เทรดดิ้ง จำกัด,บริษัท เอ็ช.ที. (กรุงเทพฯ) เทรดดิ้ง จำกัด,H.T. (Bangkok) Trading Company Limited,13.7496443,100.5118208,way/1565997546,https://www.openstreetmap.org/way/1565997546,,4,ถนนยุคล 2,,duplicate within 300 m
+office,company,บริษัท อริยะ เอส.ที.เค. จำกัด,บริษัท อริยะ เอส.ที.เค. จำกัด,Areeya S.T.K. Company Limited,13.7485406,100.5131112,way/1568187968,https://www.openstreetmap.org/way/1568187968,,3,ถนนเฉลิมเขต 3,,duplicate within 300 m
+office,government,อาคารศูนย์วิจัยและฝึกอบรม (กริต สามะพุทธิ),,,13.8492542,100.5777035,relation/8315038,https://www.openstreetmap.org/relation/8315038,,,,,duplicate within 300 m
+school,school,Bangkok Prep,,,13.7153955,100.6022963,relation/16261312,https://www.openstreetmap.org/relation/16261312,,,,,duplicate within 300 m
+school,kindergarten,โรงเรียนอนุบาลคหกรรมศาสตร์,,,13.8442326,100.5711088,node/1374640665,https://www.openstreetmap.org/node/1374640665,,,,,duplicate within 300 m
+office,company,"CK THINK,Co.,Ltd",บ. ซีเค ทิงค์ จำกัด,,13.7417036,100.7217707,node/3718110405,https://www.openstreetmap.org/node/3718110405,,,Pattanachonnabot 3,,duplicate within 300 m
+office,government,กรม​ที่ดิน​ จตุจักร​,กรม​ที่ดิน​ จตุจักร​,Department of land Jatujak,13.8226955,100.5657789,node/4554929594,https://www.openstreetmap.org/node/4554929594,,,ถนนพหลโยธิน,https://www.dol.go.th/,duplicate within 300 m
+school,school,โรงเรียนอยู่เย็นวิทยา,โรงเรียนอยู่เย็นวิทยา,,13.7560887,100.4280652,node/4646308692,https://www.openstreetmap.org/node/4646308692,,,,,duplicate within 300 m
+office,telecommunication,True,,True,13.7283798,100.5348396,node/4665599089,https://www.openstreetmap.org/node/4665599089,,,,,duplicate within 300 m
+office,company,เอไอเอ,เอไอเอ,AIA,13.7276115,100.5247179,node/5607479421,https://www.openstreetmap.org/node/5607479421,,,ถนนสุรวงศ์,,duplicate within 300 m
+mall,mall,Market Place Dusit,,Market Place Dusit,13.7790061,100.5076603,node/6391901497,https://www.openstreetmap.org/node/6391901497,,,ถนนราชวิถี,,duplicate within 300 m
+office,company,Vivo Thailand,,,13.6891985,100.524316,node/6744967454,https://www.openstreetmap.org/node/6744967454,,,ถนนรัชดาภิเษก,,duplicate within 300 m
+school,school,โรงเรียนเตรียมอุดมศึกษา,โรงเรียนเตรียมอุดมศึกษา,Triamudom Suksa School,13.7402438,100.5300702,node/7314493762,https://www.openstreetmap.org/node/7314493762,,,,,duplicate within 300 m
+office,company,กรีนสวิลล์,,,13.7616445,100.7815015,node/10127504326,https://www.openstreetmap.org/node/10127504326,,,,,duplicate within 300 m
+office,government,หน่วยบริการ สำนักงานประปาสาขาบางกอกน้อย,,,13.7598545,100.4716961,node/10763789326,https://www.openstreetmap.org/node/10763789326,,,,,duplicate within 300 m
+school,kindergarten,อนุบาลเกษมสันต์,อนุบาลเกษมสันต์,Kasemsan Kindergarten,13.6888673,100.6762479,node/11198923758,https://www.openstreetmap.org/node/11198923758,,,,,duplicate within 300 m
+office,company,บริษัท เอฟ เอ็ม เอ กรุ๊ป จำกัด,บริษัท เอฟ เอ็ม เอ กรุ๊ป จำกัด,"FMA Group Co.,Ltd.",13.7270015,100.5334015,node/11454972677,https://www.openstreetmap.org/node/11454972677,,,ถนนคอนแวนต์,,duplicate within 300 m
+school,kindergarten,โรงเรียนอนุบาลจินดาพร,โรงเรียนอนุบาลจินดาพร,Jindaporn Kindergarten,13.6690208,100.6946251,node/12279532663,https://www.openstreetmap.org/node/12279532663,,,,,duplicate within 300 m
+office,government,การรถไฟแห่งประเทศไทย,การรถไฟแห่งประเทศไทย,State Railway of Thailand HQ,13.7466267,100.5172577,node/12330755205,https://www.openstreetmap.org/node/12330755205,,,ถนนรองเมือง,https://www.railway.co.th/,duplicate within 300 m
+office,company,Metro Systems Corporation Public Company Limited,,,13.6958965,100.6737874,node/12582460746,https://www.openstreetmap.org/node/12582460746,,,,,duplicate within 300 m
+office,government,กรมคุ้มครองสิทธิและเสรีภาพ,กรมคุ้มครองสิทธิและเสรีภาพ,Rights and Liberties Protection Department,13.8887108,100.5645229,node/13434196765,https://www.openstreetmap.org/node/13434196765,,,,https://www.rlpd.go.th,duplicate within 300 m
+office,union,สโมสรนักศึกษา คณะครุศาสตร์อุตสาหกรรมและเทคโนโลยี,สโมสรนักศึกษา คณะครุศาสตร์อุตสาหกรรมและเทคโนโลยี,,13.7288551,100.7806282,node/14239312955,https://www.openstreetmap.org/node/14239312955,,,,,duplicate within 300 m
