@@ -1,35 +1,65 @@
 # Bangkok CCTV Traffic Analysis
 
-2110403 DSDE-CEDT project 2026/1. Turns raw BMA CCTV images into vehicle counts and road occupancy, links them to time, weather and places, and shows the results in a dashboard.
+2110403 DSDE-CEDT project 2026/1.
+We turn 61,319 raw BMA CCTV images into clean vehicle counts and road occupancy, join them with scraped weather, air quality and places, model what drives traffic, and show it all in a Streamlit BI dashboard.
 
-## Layout
-
-| Folder | Course component | What it does |
-|---|---|---|
-| `scraping/` | Required web scraping | OSM Overpass (schools, offices, malls, rail, signals), Open-Meteo weather + PM2.5, IEM ASOS/METAR and SYNOP observed rain |
-| `pipeline/` | 1. Data Engineering | Frame cleaning, Co-DETR detection, SAM2 masks, filtering by labeled road, counts per frame, road capacity |
-| `labeler/` | 1. Data Engineering | Web app the team used to label road shapes, direction and lanes per camera |
-| `analysis/` | 2. Data Science | Panel regression with camera/time fixed effects and robustness checks (`uv run python run.py`, ~15 s) |
-| `dashboard/` | 3. BI Dashboard | Streamlit app |
-| `docs/REPORT_final.md` | 4. Insights | Findings, checks and limits |
-| `data/context/` | Scraped data | Weather, rain, places, camera features |
-
-## Data flow
-
-```
-BMA CCTV images ──► pipeline (clean → detect → mask → count) ──┐
-scraping (OSM, weather, PM2.5, rain) ──► data/context ─────────┼─► analysis ─► report + figures
-labeler (road shapes, lanes) ──────────────────────────────────┘              └─► dashboard
-```
-
-## Not in git
-
-- Raw images (~1.5 GB) and model weights: see the team Google Drive.
-- Raw detections (`dets_codetr.json`, `sam2_masks.json`).
-
-## Run
+## Quick start
 
 ```bash
-cd analysis && uv sync && uv run python run.py
-cd dashboard && uv sync && uv run streamlit run app.py
+./run_all.sh --serve
 ```
+
+This builds the DuckLake, re-runs the analysis and opens the dashboard in about a minute (Streamlit prints the URL, usually http://localhost:8501). Needs [uv](https://docs.astral.sh/uv/) and Python 3.13.
+
+Options: `--scrape` re-downloads all external data, `--images <dir>` re-runs the pixel health check on the raw images.
+
+## Components
+
+| # | Course component | Folder | What it does |
+|---|---|---|---|
+| 0 | Web scraping (required) | `scraping/` | 5 sources via APIs (table below) |
+| 1 | Data Engineering | `pipeline/`, `labeler/`, `lake/` | Pixel health check, Co-DETR + SAM2 counting, road labeling web app, DuckLake bronze → silver → gold with quality checks |
+| 2 | Data Science | `analysis/` | Panel regression (camera / time fixed effects, Driscoll-Kraay SE, BH correction, placebo and robustness checks) |
+| 3 | BI Dashboard | `dashboard/` | 6-page Streamlit app on the lake |
+| 4 | Insights | `docs/REPORT_final.md`, dashboard "Findings" | What we found and how sure we are |
+
+Details and the data-flow diagram: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
+
+## Scraped data sources
+
+| Source | How | Used for |
+|---|---|---|
+| OpenStreetMap Overpass API | `scraping/fetch_places.py`, `scraping/osm_fetch.py` | Schools, offices, malls, rail stations, bus stops, signals, road type near each camera |
+| Open-Meteo historical forecast API | `scraping/fetch_weather.py` | Hourly temperature, humidity, model rain on a 0.1° grid |
+| Open-Meteo air-quality API | `scraping/fetch_weather.py` | Hourly PM2.5 / PM10 |
+| Iowa Environmental Mesonet (METAR) | `scraping/fetch_weather.py` | Observed rain at Don Mueang and Suvarnabhumi airports |
+| Ogimet SYNOP archive (TMD stations) | raw messages in `data/raw/synop/`, decoded by `scraping/realweather/decode.py` | Observed rain at 8 Bangkok weather stations |
+
+## Key results
+
+| Finding | Size |
+|---|---|
+| Weekends are quieter, mostly the morning commute | −23% vehicles |
+| Weekday traffic peaks at 17:00 | +25% vs camera average |
+| Junction cameras | +56% vehicles, fuller roads |
+| Near rail stations the morning rush is smaller | −5.3% per step |
+| Rain, PM2.5, payday | no reliable effect in one week |
+
+Associations from a one-week pilot, not causes. See the report for limits.
+
+## Repository layout
+
+```
+scraping/    external data collection (APIs)
+pipeline/    image side: health check, detection, masks, counts (GPU)
+labeler/     road / direction / lane labeling web app
+lake/        DuckLake build: bronze → silver → gold
+analysis/    econometrics; writes insights.* back to the lake
+dashboard/   Streamlit BI app
+data/raw/    small raw inputs kept in git (frame counts, camera info, labels, SYNOP)
+data/context scraped CSVs
+docs/        architecture + final report
+run_all.sh   one command for everything after the GPU step
+```
+
+Not in git: the 1.5 GB image set and model weights (team Google Drive), and `data/lake/` (rebuilt by `run_all.sh`).
