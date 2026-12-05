@@ -18,15 +18,15 @@ def kpis():
     cards[1].metric("Clean frames used", f"{cleaning.loc[cleaning['analyzed'], 'kept'].sum():,}")
     cards[2].metric("Cameras analyzed", f"{len(summary)}")
     cards[3].metric("Camera-hours", f"{summary['hours'].sum():,}")
-    cards[4].metric("Weekday peak", f"{peak}:00", f"{profile['weekday'].max():+.0f}% vs camera average", delta_color="off")
-    cards[5].metric("Weekends", f"{effects.loc['weekend', 'pct']:+.0f}%", "fewer vehicles than weekdays", delta_color="off")
+    cards[4].metric("Weekday peak hour", f"{peak}:00", help=f"{profile['weekday'].max():+.0f}% vehicles vs the camera's own average")
+    cards[5].metric("Weekend vs weekday", f"{effects.loc['weekend', 'pct']:+.0f}%", help="Camera fixed-effects model, 95% CI in Findings")
 
 
 def city_map(summary):
     choice = st.radio("Color the map by", list(MAP_METRICS), horizontal=True)
     column, label = MAP_METRICS[choice]
     st.pydeck_chart(charts.camera_map(summary.dropna(subset=[column]), column, label), height=460)
-    st.caption("Bigger and warmer dot = higher value. Hover a dot for the camera.")
+    st.caption("Bigger, darker dot = higher value. Hover a dot to see the camera.")
 
 
 def citywide_hours():
@@ -42,7 +42,7 @@ def busiest(summary):
 
 def render():
     st.title("Bangkok CCTV traffic")
-    st.caption("72–76 BMA cameras · 25–31 Aug 2026 · 06:00–21:00 · one frame every ~10 minutes, counted by Co-DETR")
+    st.caption("76 BMA cameras counted (72 used in the models) · 25–31 Aug 2026 · 06:00–21:00 · one frame every ~10 minutes, counted by Co-DETR")
     kpis()
     summary = lake.camera_summary().assign(weekend_change_pct=lambda f: 100 * f["weekend_change"])
     left, right = st.columns([3, 2])

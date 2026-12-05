@@ -7,7 +7,7 @@ import lake
 
 COLORS = {"school": [0, 200, 255], "office": [255, 170, 0], "mall": [255, 60, 150], "camera": [140, 255, 90], "dropped": [150, 150, 150]}
 MODES = ["Dots", "3D towers", "Heatmap"]
-STYLES = {"Dark": "dark", "Light": "light", "Road": "road"}
+STYLES = {"Light": "light", "Dark": "dark", "Road": "road"}
 
 
 def load_places(name):
@@ -26,7 +26,7 @@ def sidebar_filters(places):
     mode = st.sidebar.radio("View", MODES, horizontal=True)
     style = st.sidebar.radio("Base map", list(STYLES), horizontal=True)
     st.sidebar.header("Show")
-    groups = st.sidebar.multiselect("Groups", ["school", "office", "mall"], default=["school", "mall"])
+    groups = st.sidebar.multiselect("Groups", ["school", "office", "mall"], default=["school", "office", "mall"])
     in_groups = places[places["group"].isin(groups)]
     types = st.sidebar.multiselect("Types", sorted(in_groups["type"].unique()), default=sorted(in_groups["type"].unique()))
     search = st.sidebar.text_input("Name contains")

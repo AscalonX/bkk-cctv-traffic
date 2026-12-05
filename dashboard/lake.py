@@ -64,7 +64,8 @@ def places(name):
 def lake_tables():
     names = query("""
         SELECT schema_name, table_name FROM duckdb_tables()
-        WHERE database_name = 'lake' ORDER BY schema_name, table_name""")
+        WHERE database_name = 'lake'
+        ORDER BY list_position(['bronze', 'silver', 'gold', 'insights'], schema_name), table_name""")
     names["rows"] = [query(f"SELECT count(*) AS n FROM lake.{s}.{t}")["n"].iloc[0] for s, t in zip(names["schema_name"], names["table_name"])]
     return names.rename(columns={"schema_name": "layer", "table_name": "table"})
 

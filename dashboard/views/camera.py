@@ -5,7 +5,6 @@ import charts
 import lake
 
 MIX = ["car", "motorcycle", "bus", "truck"]
-MIX_COLORS = ["#2a78d6", "#8fb8ea", "#eb6834", "#f2a782"]
 
 
 def pick_camera(summary):
@@ -50,8 +49,8 @@ def day_chart(camera):
 
 def mix_chart(camera):
     hours = lake.camera_hour().query("camera == @camera")
-    mix = pd.DataFrame([{"label": "mix", **{k: round(hours[k].mean(), 2) for k in MIX}}])
-    st.altair_chart(charts.stacked_bars(mix, "label", MIX, MIX_COLORS, "Vehicles per frame"), width="stretch")
+    mix = pd.DataFrame({"type": MIX, "vehicles": [hours[k].mean() for k in MIX]})
+    st.altair_chart(charts.ranked_bars(mix, "type", "vehicles", "Vehicles per frame", row_height=40), width="stretch")
 
 
 def cleaning_note(camera):
@@ -70,7 +69,7 @@ def render():
     with left:
         st.image(str(lake.camera_image(camera)), caption=f"cam {camera}, weekday around noon (real frame)", width="stretch")
         cleaning_note(camera)
-        st.pydeck_chart(charts.camera_map(summary, "avg_vehicles", "vehicles", selected=camera), height=260)
+        st.pydeck_chart(charts.camera_map(summary, "avg_vehicles", "vehicles", selected=camera), height=300)
     with right:
         facts(row)
         st.markdown("**Traffic by hour**")

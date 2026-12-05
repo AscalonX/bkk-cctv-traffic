@@ -26,12 +26,8 @@ def rain_vs_dry(hours):
 
 
 def pm25_chart(hours):
-    by_hour = hours.groupby(["date", "hour"], as_index=False)["pm25"].mean()
-    by_hour["label"] = pd.to_datetime(by_hour["date"]).dt.strftime("%a %d")
-    return alt.Chart(by_hour).mark_line(strokeWidth=2).encode(
-        x=alt.X("hour:Q", axis=charts.HOUR_AXIS), y=alt.Y("pm25:Q", title="PM2.5 (µg/m³, model)"),
-        color=alt.Color("label:N", sort=sorted(by_hour["label"].unique(), key=lambda d: d[-2:]), legend=alt.Legend(title=None, orient="right")),
-        tooltip=["label", "hour", alt.Tooltip("pm25:Q", format=".1f")]).properties(height=300)
+    by_hour = charts.day_type(hours).groupby(["day", "hour"], as_index=False)["pm25"].mean()
+    return charts.lines(by_hour, "pm25", "day", charts.DAY_TYPE, "PM2.5 (µg/m³, model)")
 
 
 def render():
@@ -39,7 +35,7 @@ def render():
     grid = citywide_grid()
     st.subheader("Average traffic, every hour of the week")
     st.altair_chart(charts.heatmap(grid) + rain_marks(grid), width="stretch")
-    st.caption("☂ = rain observed somewhere in Bangkok that hour (TMD SYNOP + airport METAR). Sat 29 and Sun 30 are the weekend.")
+    st.caption("☂ = rain observed somewhere in Bangkok that hour (TMD SYNOP + airport METAR). Sat 29 and Sun 30 are the weekend. White = no images that hour.")
     hours = lake.camera_hour()
     left, right = st.columns(2)
     with left:

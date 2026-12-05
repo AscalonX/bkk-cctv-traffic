@@ -56,12 +56,12 @@ def heatmap(frame):
     ).properties(height=300)
 
 
-def ranked_bars(frame, label, value, title, color=WEEKDAY, fmt=".1f"):
+def ranked_bars(frame, label, value, title, color=WEEKDAY, fmt=".1f", row_height=26):
     return alt.Chart(frame).mark_bar(color=color, cornerRadiusEnd=4).encode(
         x=alt.X(f"{value}:Q", title=title),
         y=alt.Y(f"{label}:N", sort="-x", title=None, axis=alt.Axis(labelLimit=320)),
         tooltip=[label, alt.Tooltip(f"{value}:Q", format=fmt)],
-    ).properties(height=26 * len(frame) + 20)
+    ).properties(height=row_height * len(frame) + 40)
 
 
 def stacked_bars(frame, label, parts, colors, title):
@@ -71,7 +71,7 @@ def stacked_bars(frame, label, parts, colors, title):
         y=alt.Y(f"{label}:N", sort=None, title=None),
         color=alt.Color("part:N", scale=alt.Scale(domain=parts, range=colors), legend=alt.Legend(title=None, orient="top")),
         tooltip=[label, "part", "value"],
-    ).properties(height=max(120, 18 * frame[label].nunique()))
+    ).properties(height=28 * frame[label].nunique() + 40)
 
 
 def daily(frame):
@@ -84,18 +84,23 @@ def daily(frame):
 
 def camera_map(cameras, value, label, selected=None):
     frame = cameras.copy()
-    top = frame[value].abs().max() or 1
-    frame["radius"] = 120 + 520 * frame[value].abs() / top
-    frame["color"] = [[255, 83, 71, 220] if c == selected else color_for(v, top) for c, v in zip(frame["camera"], frame[value])]
+    low, high = frame[value].min(), frame[value].max()
+    share = (frame[value] - low) / ((high - low) or 1)
+    frame["radius"] = 120 + 480 * share
+    frame["color"] = [ramp(x) for x in share]
+    if selected is not None:
+        chosen = frame["camera"] == selected
+        frame["color"] = [[255, 83, 71, 255] if c else [150, 150, 145, 110] for c in chosen]
+        frame["radius"] = [520 if c else 140 for c in chosen]
+        frame = frame.sort_values("camera", key=lambda c: c == selected)
     frame["value_text"] = frame[value].map(lambda v: f"{v:,.2f}")
     layer = pdk.Layer("ScatterplotLayer", data=frame, get_position="[lon, lat]", get_radius="radius",
                       get_fill_color="color", stroked=True, get_line_color=[255, 255, 255], line_width_min_pixels=1,
-                      pickable=True, opacity=0.85)
+                      pickable=True)
     view = pdk.ViewState(latitude=13.755, longitude=100.535, zoom=11.2)
     tooltip = {"text": "cam {camera} · {name}\n" + label + ": {value_text}"}
     return pdk.Deck(layers=[layer], initial_view_state=view, map_style="light", tooltip=tooltip)
 
 
-def color_for(value, top):
-    share = min(abs(value) / top, 1)
-    return [int(42 + 193 * share), int(120 - 16 * share), int(214 - 162 * share), 200]
+def ramp(share, light=(253, 224, 196), dark=(194, 65, 12)):
+    return [int(a + (b - a) * share) for a, b in zip(light, dark)] + [225]

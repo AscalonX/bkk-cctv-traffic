@@ -15,7 +15,7 @@ def funnel():
         "step": ["1. Images scraped (100 cameras)", "2. Images of the 76 cameras the team picked", "3. Clean frames after health check",
                  "4. Camera-hours (≥ 2 frames)"],
         "count": [cleaning["images"].sum(), analyzed["images"].sum(), analyzed["kept"].sum(), lake.camera_summary()["hours"].sum()]})
-    st.altair_chart(charts.ranked_bars(steps, "step", "count", "Rows", fmt=","), width="stretch")
+    st.altair_chart(charts.ranked_bars(steps, "step", "count", "Rows", fmt=",", row_height=56), width="stretch")
 
 
 def per_camera():
@@ -38,4 +38,6 @@ def render():
         per_camera()
     st.subheader("DuckLake tables")
     st.caption("bronze = raw as scraped/detected · silver = cleaned and typed · gold = analysis and dashboard tables · insights = model results")
-    st.dataframe(lake.lake_tables(), hide_index=True, width="stretch")
+    tables = lake.lake_tables()
+    st.dataframe(tables, hide_index=True, width="stretch", height=36 * len(tables) + 40,
+                 column_config={"rows": st.column_config.NumberColumn(format="localized")})

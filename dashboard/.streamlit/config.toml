@@ -1,0 +1,9 @@
+[theme]
+base = "light"
+primaryColor = "#ff5347"
+backgroundColor = "#fcfcfb"
+secondaryBackgroundColor = "#f3f2ef"
+textColor = "#1d1d1b"
+
+[server]
+headless = true

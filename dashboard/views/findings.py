@@ -17,10 +17,10 @@ def headline_cards():
     mix = lake.insight("interactions").set_index("term")
     profile = lake.insight("hour_profile")
     cards = st.columns(4)
-    cards[0].metric("Weekends", f"{time.loc['weekend', 'pct']:+.0f}%", "vehicles vs weekdays", delta_color="off")
-    cards[1].metric("Weekday 17:00", f"{profile.set_index('hour').loc[17, 'weekday']:+.0f}%", "vs camera average", delta_color="off")
-    cards[2].metric("Junction cameras", f"{place.loc['junction', 'pct']:+.0f}%", "more vehicles", delta_color="off")
-    cards[3].metric("Near rail, morning rush", f"{mix.loc['rail_1000m:morning_rush', 'pct']:+.1f}%", "per extra step of stations", delta_color="off")
+    cards[0].metric("Weekend vs weekday", f"{time.loc['weekend', 'pct']:+.0f}%")
+    cards[1].metric("Weekday 17:00 vs camera average", f"{profile.set_index('hour').loc[17, 'weekday']:+.0f}%")
+    cards[2].metric("Junction vs non-junction", f"{place.loc['junction', 'pct']:+.0f}%")
+    cards[3].metric("Morning rush near rail (per +1 SD stations)", f"{mix.loc['rail_1000m:morning_rush', 'pct']:+.1f}%")
 
 
 def story():
