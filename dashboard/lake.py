@@ -10,10 +10,14 @@ CONTEXT = ROOT.parent / "data" / "context"
 CAMERA_IMAGES = ROOT / "assets" / "cameras"
 
 
-@st.cache_resource
-def connection():
+def lake_version():
     if not CATALOG.exists():
         raise FileNotFoundError(f"DuckLake catalog missing at {CATALOG}; run ./run_all.sh (or lake/build.py) first")
+    return CATALOG.stat().st_mtime_ns
+
+
+@st.cache_resource(max_entries=1)
+def connection(version):
     con = duckdb.connect()
     con.sql("INSTALL ducklake; INSTALL sqlite; LOAD ducklake")
     con.sql(f"ATTACH 'ducklake:sqlite:{CATALOG}' AS lake (READ_ONLY)")
@@ -21,8 +25,12 @@ def connection():
 
 
 @st.cache_data
+def cached_query(sql, version):
+    return connection(version).cursor().execute(sql).df()
+
+
 def query(sql):
-    return connection().cursor().execute(sql).df()
+    return cached_query(sql, lake_version())
 
 
 def table(name):

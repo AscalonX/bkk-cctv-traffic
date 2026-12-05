@@ -54,4 +54,4 @@ def render():
         busiest(summary)
     st.subheader("When the traffic is: weekday vs weekend")
     citywide_hours()
-    st.info("Weekday traffic peaks at **17:00**. On weekends the **morning commute disappears**, so weekends are about a quarter quieter.")
+    st.info("Weekday traffic peaks at **17:00**. Weekends have about a quarter fewer vehicles, with the **biggest gap in the early morning**.")

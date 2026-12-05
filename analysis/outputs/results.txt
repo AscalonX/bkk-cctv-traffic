@@ -1,19 +1,26 @@
 == Sample
 7270 camera-hours, 72 cameras, dates 2026-08-25..2026-08-31
 
-== Time effects (camera FE, Driscoll-Kraay bw6), % change in vehicles
-              pct  ci_low  ci_high      p
-weekend   -23.458 -29.023  -17.456  0.000
-rain       -4.257  -8.148   -0.201  0.040
-rain_prev  -3.571  -8.669    1.811  0.190
-temp       -1.074  -2.927    0.815  0.263
-pm25       -0.364  -0.845    0.121  0.141
+== Sample size of every model
+                                                    cameras  camera-hours
+vehicle models (time, place, interactions, school)       72          7270
+incoming occupancy                                       69          6964
+outgoing occupancy                                       35          3511
+Occupancy needs a labeled road direction and a capacity estimate; some cameras show only one direction (one-way roads or the far side out of view), so outgoing occupancy covers fewer cameras.
+
+== Time effects (camera FE, Driscoll-Kraay bw6), % change in the geometric mean of vehicles
+              pct  ci_low  ci_high      p   obs  cameras
+weekend   -23.458 -29.023  -17.456  0.000  7270       72
+rain       -4.257  -8.148   -0.201  0.040  7270       72
+rain_prev  -3.571  -8.669    1.811  0.190  7270       72
+temp       -1.074  -2.927    0.815  0.263  7270       72
+pm25       -0.364  -0.845    0.121  0.141  7270       72
 
 == Weekend randomization (all 2-day pairs)
 {'weekend_pct': np.float64(-23.46), 'rank_most_negative': 1, 'of_pairs': 21}
 
-== Rain placebo (rain series shifted by whole days)
-{'rain_pct': np.float64(-4.26), 'placebo_pcts': [np.float64(-3.95), np.float64(-0.97), np.float64(-6.1), np.float64(-0.16), np.float64(11.56), np.float64(5.42)]}
+== Rain placebo (rain series shifted by whole days; all models on one common sample)
+{'common_sample': {'obs': 5986, 'cameras': 72}, 'rain_pct': np.float64(-5.19), 'placebo_pcts': [np.float64(-3.45), np.float64(-1.69), np.float64(-2.94), np.float64(3.83), np.float64(9.35), np.float64(1.14)], 'placebo_more_negative': 0}
 
 == Weekday hour profile (% vs camera mean)
 hour
@@ -34,73 +41,73 @@ hour
 20   -40.76
 
 == Weekend vs weekday by hour (camera FE, DK 95% CI)
- hour    pct    low   high
-    6 -49.88 -55.52 -43.52
-    7 -49.15 -54.46 -43.23
-    8 -36.90 -44.53 -28.21
-    9 -19.88 -29.03  -9.55
-   10 -14.59 -23.27  -4.92
-   11 -10.71 -18.30  -2.42
-   12  -4.53 -12.03   3.60
-   13  -9.65 -13.90  -5.20
-   14 -10.94 -15.85  -5.74
-   15 -24.02 -26.49 -21.46
-   16 -20.59 -26.52 -14.18
-   17 -22.99 -28.03 -17.61
-   18 -30.50 -38.13 -21.93
-   19 -24.59 -27.52 -21.55
-   20  -7.97 -16.80   1.79
+ hour    pct    low   high  obs  cameras
+    6 -49.88 -55.52 -43.52 7270       72
+    7 -49.15 -54.46 -43.23 7270       72
+    8 -36.90 -44.53 -28.21 7270       72
+    9 -19.88 -29.03  -9.55 7270       72
+   10 -14.59 -23.27  -4.92 7270       72
+   11 -10.71 -18.30  -2.42 7270       72
+   12  -4.53 -12.03   3.60 7270       72
+   13  -9.65 -13.90  -5.20 7270       72
+   14 -10.94 -15.85  -5.74 7270       72
+   15 -24.02 -26.49 -21.46 7270       72
+   16 -20.59 -26.52 -14.18 7270       72
+   17 -22.99 -28.03 -17.61 7270       72
+   18 -30.50 -38.13 -21.93 7270       72
+   19 -24.59 -27.52 -21.55 7270       72
+   20  -7.97 -16.80   1.79 7270       72
 
 == Place effects on log(vehicles) (time FE, camera-cluster SE, BH); continuous vars per 1 SD
-                      pct  ci_low  ci_high      p   p_bh
-km_from_center      0.675 -14.069   17.947  0.934  0.964
-schools_500m       -4.165 -16.835   10.436  0.557  0.780
-offices_500m        9.793  -0.451   21.091  0.062  0.205
-malls_clean_1000m   5.118  -8.357   20.575  0.476  0.780
-rail_1000m          6.985  -4.737   20.150  0.254  0.606
-lanes_total        21.606   6.872   38.372  0.003  0.015
-bus_stops_500m     -8.860 -23.614    8.744  0.303  0.606
-signals_500m       -0.298 -12.368   13.435  0.964  0.964
-junction           55.569  20.919  100.147  0.001  0.006
-arterial            6.319 -16.772   35.815  0.624  0.780
+                      pct  ci_low  ci_high      p   p_bh   obs  cameras
+km_from_center      0.675 -14.069   17.947  0.934  0.964  7270       72
+schools_500m       -4.165 -16.835   10.436  0.557  0.780  7270       72
+offices_500m        9.793  -0.451   21.091  0.062  0.205  7270       72
+malls_clean_1000m   5.118  -8.357   20.575  0.476  0.780  7270       72
+rail_1000m          6.985  -4.737   20.150  0.254  0.606  7270       72
+lanes_total        21.606   6.872   38.372  0.003  0.015  7270       72
+bus_stops_500m     -8.860 -23.614    8.744  0.303  0.606  7270       72
+signals_500m       -0.298 -12.368   13.435  0.964  0.964  7270       72
+junction           55.569  20.919  100.147  0.001  0.006  7270       72
+arterial            6.319 -16.772   35.815  0.624  0.780  7270       72
 
 == Place effects on incoming occupancy, in occupancy points (mean occupancy = 0.2306)
-                   points  ci_low  ci_high  pct_of_mean       p    p_bh
-km_from_center     0.0201 -0.0021   0.0423       8.7069  0.0765  0.3649
-schools_500m      -0.0022 -0.0363   0.0319      -0.9599  0.8988  0.9192
-offices_500m       0.0083 -0.0073   0.0239       3.6136  0.2947  0.6609
-malls_clean_1000m -0.0128 -0.0527   0.0271      -5.5617  0.5289  0.8815
-rail_1000m         0.0213 -0.0048   0.0474       9.2484  0.1095  0.3649
-lanes_total        0.0058 -0.0183   0.0300       2.5363  0.6355  0.9078
-bus_stops_500m     0.0025 -0.0455   0.0504       1.0765  0.9192  0.9192
-signals_500m      -0.0057 -0.0454   0.0340      -2.4803  0.7776  0.9192
-junction           0.1641  0.1020   0.2262      71.1558  0.0000  0.0000
-arterial          -0.0259 -0.0780   0.0263     -11.2296  0.3304  0.6609
+                   points  ci_low  ci_high  pct_of_mean       p    p_bh   obs  cameras
+km_from_center     0.0201 -0.0021   0.0423       8.7069  0.0765  0.3649  6964       69
+schools_500m      -0.0022 -0.0363   0.0319      -0.9599  0.8988  0.9192  6964       69
+offices_500m       0.0083 -0.0073   0.0239       3.6136  0.2947  0.6609  6964       69
+malls_clean_1000m -0.0128 -0.0527   0.0271      -5.5617  0.5289  0.8815  6964       69
+rail_1000m         0.0213 -0.0048   0.0474       9.2484  0.1095  0.3649  6964       69
+lanes_total        0.0058 -0.0183   0.0300       2.5363  0.6355  0.9078  6964       69
+bus_stops_500m     0.0025 -0.0455   0.0504       1.0765  0.9192  0.9192  6964       69
+signals_500m      -0.0057 -0.0454   0.0340      -2.4803  0.7776  0.9192  6964       69
+junction           0.1641  0.1020   0.2262      71.1558  0.0000  0.0000  6964       69
+arterial          -0.0259 -0.0780   0.0263     -11.2296  0.3304  0.6609  6964       69
 
 == Interactions per 1 SD (camera FE, DK bw6, BH)
-                             pct  ci_low  ci_high       p    p_bh
-rail_1000m:morning_rush  -5.3354 -8.0799  -2.5090  0.0003  0.0010
-rail_1000m:evening_rush  -2.6002 -4.6117  -0.5463  0.0134  0.0134
-lanes_total:evening_rush -4.2893 -6.8245  -1.6851  0.0014  0.0028
-junction:evening_rush    -2.7143 -4.7869  -0.5965  0.0123  0.0134
+                             pct  ci_low  ci_high       p    p_bh   obs  cameras
+rail_1000m:morning_rush  -5.3354 -8.0799  -2.5090  0.0003  0.0010  7270       72
+rail_1000m:evening_rush  -2.6002 -4.6117  -0.5463  0.0134  0.0134  7270       72
+lanes_total:evening_rush -4.2893 -6.8245  -1.6851  0.0014  0.0028  7270       72
+junction:evening_rush    -2.7143 -4.7869  -0.5965  0.0123  0.0134  7270       72
 
-== School effect by hour vs noon, per 1 SD schools (controls: rail x hour, lanes x hour)
- hour    pct     low   high     p
-    6 -0.032  -2.790  2.803 0.982
-    7  2.097  -0.424  4.682 0.104
-    8 -1.144  -5.635  3.562 0.628
-    9 -1.249  -2.923  0.455 0.150
-   10 -2.233  -4.578  0.170 0.068
-   11 -1.453  -3.543  0.683 0.181
-   12  0.000   0.000  0.000   NaN
-   13 -1.628  -4.093  0.900 0.205
-   14 -2.766  -6.194  0.787 0.126
-   15 -0.225  -2.358  1.954 0.838
-   16  2.187   0.391  4.014 0.017
-   17 -5.635  -8.395 -2.791 0.000
-   18 -7.781 -11.142 -4.294 0.000
-   19 -3.678  -6.236 -1.051 0.006
-   20 -4.102  -8.422  0.422 0.075
+== School effect by hour vs noon, per 1 SD schools (controls: rail x hour, lanes x hour; p_bh over 14 hours)
+ hour     pct      low    high      p   p_bh  obs  cameras
+    6 -0.0324  -2.7899  2.8032 0.9819 0.9819 7270       72
+    7  2.0975  -0.4237  4.6825 0.1037 0.2075 7270       72
+    8 -1.1436  -5.6350  3.5617 0.6278 0.7325 7270       72
+    9 -1.2489  -2.9235  0.4546 0.1498 0.2331 7270       72
+   10 -2.2331  -4.5783  0.1697 0.0683 0.1749 7270       72
+   11 -1.4528  -3.5430  0.6826 0.1809 0.2533 7270       72
+   12  0.0000   0.0000  0.0000    NaN    NaN 7270       72
+   13 -1.6280  -4.0931  0.9004 0.2049 0.2608 7270       72
+   14 -2.7661  -6.1940  0.7870 0.1256 0.2198 7270       72
+   15 -0.2252  -2.3581  1.9543 0.8380 0.9024 7270       72
+   16  2.1868   0.3914  4.0143 0.0168 0.0588 7270       72
+   17 -5.6346  -8.3948 -2.7913 0.0001 0.0009 7270       72
+   18 -7.7813 -11.1417 -4.2938 0.0000 0.0003 7270       72
+   19 -3.6780  -6.2356 -1.0506 0.0064 0.0297 7270       72
+   20 -4.1018  -8.4219  0.4221 0.0750 0.1749 7270       72
 
 == Check: rail x rush with center/office x rush controls
 {'rail_1000m:morning_rush': (np.float64(-4.65), np.float64(0.0035)), 'rail_1000m:evening_rush': (np.float64(-2.5), np.float64(0.0598)), 'km_from_center:morning_rush': (np.float64(-0.52), np.float64(0.681)), 'km_from_center:evening_rush': (np.float64(-1.83), np.float64(0.1503)), 'offices_500m:morning_rush': (np.float64(-3.78), np.float64(0.0007)), 'offices_500m:evening_rush': (np.float64(-2.29), np.float64(0.0011))}
@@ -111,13 +118,43 @@ junction:evening_rush    -2.7143 -4.7869  -0.5965  0.0123  0.0134
 == Check: ceiling (camera busyness x rush)
 {'rail_1000m:morning_rush': (np.float64(-5.27), np.float64(0.0001)), 'rail_1000m:evening_rush': (np.float64(-2.13), np.float64(0.0455)), 'lanes_total:evening_rush': (np.float64(-2.98), np.float64(0.0179)), 'busy:morning_rush': (np.float64(-0.52), np.float64(0.7194)), 'busy:evening_rush': (np.float64(-3.28), np.float64(0.0066))}
 
-== Check: p-values under other standard errors
-                          DK bw3  DK bw6  DK bw12  two-way cluster
-weekend                   0.0000  0.0000   0.0000           0.0000
-rail_1000m:morning_rush   0.0007  0.0003   0.0001           0.0224
-rail_1000m:evening_rush   0.0122  0.0134   0.0075           0.2186
-lanes_total:evening_rush  0.0012  0.0014   0.0015           0.0384
-junction:evening_rush     0.0125  0.0123   0.0131           0.4716
+== Check: p-values under other standard errors (BH within each SE choice)
+                          DK bw3 p  DK bw3 p_bh  DK bw6 p  DK bw6 p_bh  DK bw12 p  DK bw12 p_bh  two-way cluster p  two-way cluster p_bh
+weekend                     0.0000       0.0000    0.0000       0.0000     0.0000        0.0000             0.0000                0.0000
+rail_1000m:morning_rush     0.0007       0.0017    0.0003       0.0007     0.0001        0.0003             0.0224                0.0559
+rail_1000m:evening_rush     0.0122       0.0125    0.0134       0.0134     0.0075        0.0094             0.2186                0.2733
+lanes_total:evening_rush    0.0012       0.0020    0.0014       0.0023     0.0015        0.0025             0.0384                0.0640
+junction:evening_rush       0.0125       0.0125    0.0123       0.0134     0.0131        0.0131             0.4716                0.4716
+
+== Check: rail x morning rush x weekend (does the rail effect differ on weekends?)
+{'note': 'rail_1000m:morning_rush = weekday effect; the triple term = weekend minus weekday', 'rail_1000m:morning_rush': {'pct': np.float64(-6.34), 'ci': [np.float64(-7.95), np.float64(-4.71)], 'p': np.float64(0.0)}, 'rail_1000m:weekend': {'pct': np.float64(4.57), 'ci': [np.float64(2.35), np.float64(6.83)], 'p': np.float64(0.0)}, 'morning_rush:weekend': {'pct': np.float64(-29.5), 'ci': [np.float64(-36.61), np.float64(-21.59)], 'p': np.float64(0.0)}, 'rail_1000m:morning_rush:weekend': {'pct': np.float64(4.74), 'ci': [np.float64(2.33), np.float64(7.2)], 'p': np.float64(0.0001)}, 'obs': 7270, 'cameras': 72}
+
+== Check: rail x morning rush with other station buffers (per 1 SD stations)
+{'rail_500m': (np.float64(-1.13), np.float64(0.1871)), 'rail_700m': (np.float64(-3.14), np.float64(0.0062)), 'rail_1000m': (np.float64(-4.8), np.float64(0.0022))}
+
+== Check: junction occupancy using only medium-confidence capacity cameras
+{'cameras_medium_confidence': 45, 'mean_occupancy': np.float64(0.197), 'junction_points': {'points': 0.1752, 'ci_low': 0.0813, 'ci_high': 0.2691, 'p_bh': 0.0026}, 'obs': 4440, 'cameras': 44}
+
+== Check: key results without cameras 112 and 169 (known wrong road labels)
+                   all cameras  without 112, 169
+weekend_pct           -23.4580          -23.5500
+junction_pct           55.5690           50.8340
+junction_p_bh           0.0060            0.0150
+lanes_pct              21.6060           21.8270
+rail_morning_pct       -5.3354           -5.6973
+rail_morning_p_bh       0.0010            0.0011
+lanes_evening_pct      -4.2893           -4.3965
+school_16_pct           2.1900            1.9000
+school_16_p_bh          0.0588            0.1241
+school_17_p_bh          0.0009            0.0002
+obs                  7270.0000         7066.0000
+cameras                72.0000           70.0000
+
+== Check: vehicle place effects on the incoming-occupancy sample (common sample)
+             vehicles, all cams  vehicles, occupancy sample  p_bh, occupancy sample  cams_all  cams_occupancy
+junction                 55.569                      54.994                   0.007        72              69
+lanes_total              21.606                      20.374                   0.036        72              69
+rail_1000m                6.985                       8.235                   0.507        72              69
 
 == Check: road capacity sensitivity (random +-30% per camera-direction)
 {'draws': 200, 'noise': 'each camera-direction capacity x U(0.7, 1.3)', 'junction_points_median': np.float64(0.1717), 'junction_points_5_95': [np.float64(0.1455), np.float64(0.1977)], 'junction_significant_share': np.float64(1.0), 'lanes_points_5_95': [np.float64(-0.0018), np.float64(0.0155)], 'rail_points_5_95': [np.float64(0.0098), np.float64(0.0333)]}

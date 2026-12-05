@@ -25,15 +25,16 @@ def headline_cards():
 
 def story():
     st.markdown("""
-1. **Weekends are quieter, mostly in the morning.** The 7:00 commute almost disappears on weekends; by noon the gap is small.
+1. **Weekends have about 23% fewer vehicles**, with the biggest gap in the early morning, which fits a much smaller weekend commute.
 2. **Weekday traffic peaks at 17:00.**
-3. **Junction cameras see more cars and fuller roads.**
-4. **Wider roads carry more cars but are not fuller**, which confirms the occupancy measure removes road size.
-5. **Near rail stations the morning rush is smaller**, which fits commuters taking the train.
-6. **School areas show a 16:00 pick-up bump and a weaker evening rush.**
-7. **Rain, payday and most points of interest show no reliable effect in one week.** Not enough evidence ≠ no effect.
+3. **Junction cameras see more vehicles and higher road occupancy** (holds with medium-confidence capacity only and without the two mislabeled cameras).
+4. **Wider roads carry more vehicles but are not clearly fuller**, consistent with the occupancy proxy partly adjusting for road size.
+5. **Near rail stations the weekday morning rush is smaller**; on weekends the pattern is significantly weaker. This fits commuters using the train but does not prove it.
+6. **School areas have a weaker evening rush (17:00–19:00).** The 16:00 pick-up bump is only a hint (not significant after correction).
+7. **Rain, payday and most points of interest show no reliable association in one week.** Not enough evidence ≠ no effect.
 """)
-    st.caption("Panel regression with camera / time fixed effects, Driscoll-Kraay standard errors, Benjamini–Hochberg correction. Associations, not causes.")
+    st.caption("Panel regression with camera / time fixed effects, Driscoll-Kraay standard errors, Benjamini–Hochberg correction. "
+               "% = change in the conditional geometric mean of vehicles. Exploratory associations from one week, not causes.")
 
 
 def place_chart():
@@ -45,6 +46,12 @@ def interaction_chart():
     mix = lake.insight("interactions").assign(label=lambda f: f["term"].map(INTERACTION_LABELS), significant=lambda f: f["p_bh"] < 0.05)
     st.altair_chart(charts.forest(mix, "label", "pct", "ci_low", "ci_high", "significant", "% change during the rush (95% CI)"), width="stretch")
     st.caption("Rail × evening and junction × evening do not survive two-way clustered errors; treat them as hints.")
+
+
+def school_note():
+    school = lake.insight("school_by_hour").set_index("hour")
+    held = [f"{h}:00" for h in school.index if school.loc[h, "p_bh"] < 0.05]
+    return f"Significant after correction over 14 hours (BH): {', '.join(held)}. 16:00 is +{school.loc[16, 'pct']:.1f}% but p_bh {school.loc[16, 'p_bh']:.3f}."
 
 
 def render():
@@ -66,3 +73,4 @@ def render():
     with right:
         st.subheader("School areas vs noon")
         st.altair_chart(charts.band(lake.insight("school_by_hour"), "% vs noon per +1 SD schools"), width="stretch")
+        st.caption(school_note())

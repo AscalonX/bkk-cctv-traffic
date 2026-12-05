@@ -101,7 +101,7 @@ cd bkk-cctv-traffic
   <li><b>Busiest cameras:</b> the top 10 by vehicles per frame.</li>
   <li><b>Weekday vs weekend line:</b> average vehicles per frame for every hour, blue for weekdays and orange for weekends.</li>
 </ul>
-<div class="tip"><b>Read it like this:</b> the gap between blue and orange is widest at 7–8 am, so the weekend drop is mostly the missing morning commute.</div>
+<div class="tip"><b>Read it like this:</b> the gap between blue and orange is widest at 7–8 am, so the weekend drop is concentrated in the morning.</div>
 </section>
 
 <section class="page">
@@ -145,6 +145,7 @@ cd bkk-cctv-traffic
 <img class="shot" src="img/findings.png" alt="Findings page">
 <h3>How to read the charts</h3>
 <ul>
+  <li><b>%</b> = change in the conditional geometric mean of vehicles (the model uses log counts).</li>
   <li><b>Dot</b> = best estimate. <b>Line / shaded band</b> = 95% confidence interval (the range the true value is likely in).</li>
   <li><b>Blue</b> = still significant after correcting for testing many things at once (Benjamini–Hochberg). <b>Gray</b> = not enough evidence. That is not the same as "no effect".</li>
   <li><b>+1 SD</b> means "one typical step between cameras", for example about 1.3 more rail stations or 1.4 more lanes.</li>

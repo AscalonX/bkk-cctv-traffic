@@ -15,18 +15,29 @@ def section(title, value):
     return f"== {title}\n{value}\n"
 
 
+def sample_sizes(final):
+    rows = {"vehicle models (time, place, interactions, school)": m.time_effects(final).iloc[0],
+            "incoming occupancy": m.place_occupancy(final, "incoming")[0].iloc[0],
+            "outgoing occupancy": m.place_occupancy(final, "outgoing")[0].iloc[0]}
+    table = pd.DataFrame({k: {"cameras": int(v["cameras"]), "camera-hours": int(v["obs"])} for k, v in rows.items()}).T
+    note = ("Occupancy needs a labeled road direction and a capacity estimate; some cameras show only one direction "
+            "(one-way roads or the far side out of view), so outgoing occupancy covers fewer cameras.")
+    return f"{table.to_string()}\n{note}"
+
+
 def analysis(final):
     occupancy, occupancy_mean = m.place_occupancy(final)
     return [section("Sample", f"{len(final)} camera-hours, {final['camera'].nunique()} cameras, dates {final['date'].min()}..{final['date'].max()}"),
-            section("Time effects (camera FE, Driscoll-Kraay bw6), % change in vehicles", m.time_effects(final)),
+            section("Sample size of every model", sample_sizes(final)),
+            section("Time effects (camera FE, Driscoll-Kraay bw6), % change in the geometric mean of vehicles", m.time_effects(final)),
             section("Weekend randomization (all 2-day pairs)", m.weekend_randomization(final)),
-            section("Rain placebo (rain series shifted by whole days)", m.rain_placebo(final)),
+            section("Rain placebo (rain series shifted by whole days; all models on one common sample)", m.rain_placebo(final)),
             section("Weekday hour profile (% vs camera mean)", m.hour_profile(final, 0).to_string()),
             section("Weekend vs weekday by hour (camera FE, DK 95% CI)", m.weekend_by_hour(final.copy()).round(2).to_string(index=False)),
             section("Place effects on log(vehicles) (time FE, camera-cluster SE, BH); continuous vars per 1 SD", m.place_counts(final)),
             section(f"Place effects on incoming occupancy, in occupancy points (mean occupancy = {occupancy_mean})", occupancy),
             section("Interactions per 1 SD (camera FE, DK bw6, BH)", m.interactions(final)),
-            section("School effect by hour vs noon, per 1 SD schools (controls: rail x hour, lanes x hour)", m.school_by_hour(final).round(3).to_string(index=False))]
+            section("School effect by hour vs noon, per 1 SD schools (controls: rail x hour, lanes x hour; p_bh over 14 hours)", m.school_by_hour(final).round(4).to_string(index=False))]
 
 
 def robustness(final):
@@ -34,7 +45,12 @@ def robustness(final):
     return [section("Check: rail x rush with center/office x rush controls", checks.rail_controls(final)),
             section("Check: rail x morning rush, weekdays vs weekends (no weather: only 2 weekend days)", checks.rail_weekday_weekend(final)),
             section("Check: ceiling (camera busyness x rush)", checks.ceiling(final)),
-            section("Check: p-values under other standard errors", checks.bandwidths(final)),
+            section("Check: p-values under other standard errors (BH within each SE choice)", checks.bandwidths(final)),
+            section("Check: rail x morning rush x weekend (does the rail effect differ on weekends?)", checks.rail_triple(final)),
+            section("Check: rail x morning rush with other station buffers (per 1 SD stations)", checks.rail_buffers(final)),
+            section("Check: junction occupancy using only medium-confidence capacity cameras", checks.capacity_confidence(final)),
+            section("Check: key results without cameras 112 and 169 (known wrong road labels)", checks.without_cameras(final)),
+            section("Check: vehicle place effects on the incoming-occupancy sample (common sample)", checks.occupancy_sample(final)),
             section("Check: road capacity sensitivity (random +-30% per camera-direction)", checks.capacity_sensitivity(final)),
             section(f"Check: selection, picked vs not picked cameras {counts}", compare),
             section("Check: selection, weekend effect with old v1 counts", weekend)]

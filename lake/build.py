@@ -79,7 +79,8 @@ SILVER = {
                CASE WHEN coalesce(incoming_capacity_fixed, incoming_capacity_sonnet) > 0
                     THEN coalesce(incoming_capacity_fixed, incoming_capacity_sonnet) END AS incoming_capacity,
                CASE WHEN coalesce(outgoing_capacity_fixed, outgoing_capacity_sonnet) > 0
-                    THEN coalesce(outgoing_capacity_fixed, outgoing_capacity_sonnet) END AS outgoing_capacity
+                    THEN coalesce(outgoing_capacity_fixed, outgoing_capacity_sonnet) END AS outgoing_capacity,
+               confidence AS capacity_confidence
         FROM bronze.capacity_review""",
     "camera_features": """
         SELECT * RENAME (malls_1000m AS malls_clean_1000m) FROM bronze.camera_features""",

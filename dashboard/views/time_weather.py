@@ -42,8 +42,9 @@ def render():
         st.subheader("Rain vs dry hours")
         st.altair_chart(rain_vs_dry(hours), width="stretch")
         rain = lake.insight("time_effects").set_index("term").loc["rain"]
-        st.warning(f"Rain hours look {rain['pct']:+.1f}% quieter, but moving the rain to other days gives effects just as big. "
-                   "With one week and one city-wide rain series, rain cannot be told apart from day-to-day noise.")
+        st.warning(f"Rain hours look {rain['pct']:+.1f}% quieter. Moving the rain to the 6 other days gives effects from about −3% to +9%, "
+                   "and with only 7 runs the best possible placebo p-value is 0.14. With one week and one city-wide rain series, "
+                   "rain cannot be told apart from day-to-day variation.")
     with right:
         st.subheader("PM2.5 through the day")
         st.altair_chart(pm25_chart(hours), width="stretch")
