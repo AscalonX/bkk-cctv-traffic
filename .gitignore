@@ -5,3 +5,4 @@ __pycache__/
 *.der
 cookies*.txt
 data/lake/
+.claude/
