@@ -24,6 +24,7 @@ Options: `--scrape` re-downloads all external data, `--images <dir>` re-runs the
 | 4 | Insights | `docs/REPORT_final.md`, dashboard "Findings" | What we found and how sure we are |
 
 Details and the data-flow diagram: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
+How to use the dashboard (with screenshots): [`docs/BI_Dashboard_Guide.pdf`](docs/BI_Dashboard_Guide.pdf). Rebuild it with `docs/guide/shoot.py` (dashboard running) and `docs/guide/topdf.py`.
 
 ## Scraped data sources
 

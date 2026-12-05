@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bangkok CCTV Traffic — BI Dashboard Guide</title>
+<style>
+  @page { size: A4; margin: 16mm 15mm 16mm 15mm; }
+  :root { --ink: #1d1d1b; --muted: #5d5d58; --line: #e4e3df; --accent: #ff5347; --blue: #2a78d6; --soft: #f6f5f2; }
+  * { box-sizing: border-box; }
+  body { font-family: "IBM Plex Sans", "IBM Plex Sans Thai", "Noto Sans", sans-serif; color: var(--ink); font-size: 10.5pt; line-height: 1.5; margin: 0; }
+  h1 { font-size: 26pt; line-height: 1.15; margin: 0 0 6pt; letter-spacing: -0.02em; }
+  h2 { font-size: 15pt; margin: 18pt 0 6pt; padding-top: 4pt; border-top: 3px solid var(--accent); display: inline-block; }
+  h3 { font-size: 11.5pt; margin: 10pt 0 3pt; }
+  p { margin: 0 0 6pt; }
+  ul, ol { margin: 0 0 6pt; padding-left: 16pt; }
+  li { margin-bottom: 2pt; }
+  code { font-family: "IBM Plex Mono", monospace; font-size: 9pt; background: var(--soft); padding: 1px 4px; border-radius: 3px; }
+  pre { font-family: "IBM Plex Mono", monospace; font-size: 9pt; background: var(--soft); border: 1px solid var(--line); border-radius: 6px; padding: 8pt 10pt; margin: 4pt 0 8pt; white-space: pre-wrap; }
+  table { border-collapse: collapse; width: 100%; margin: 4pt 0 8pt; font-size: 9.5pt; }
+  th, td { text-align: left; padding: 4pt 6pt; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; }
+  .cover { height: 250mm; display: flex; flex-direction: column; justify-content: space-between; page-break-after: always; }
+  .cover .tag { color: var(--accent); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; font-size: 9pt; }
+  .cover .sub { font-size: 13pt; color: var(--muted); max-width: 150mm; }
+  .cover img { width: 100%; border: 1px solid var(--line); border-radius: 8px; }
+  .cover .meta { font-size: 9pt; color: var(--muted); }
+  .bar { height: 6px; width: 40mm; background: var(--accent); margin: 8pt 0 10pt; }
+  .page { page-break-before: always; }
+  .shot { display: block; max-width: 100%; max-height: 168mm; width: auto; margin: 4pt auto 6pt; border: 1px solid var(--line); border-radius: 6px; }
+  .shot.short { max-height: 140mm; }
+  h2, h3 { break-after: avoid; }
+  .note, .tip, table, .steps li { break-inside: avoid; }
+  .cover img { max-height: 150mm; width: auto; max-width: 100%; display: block; margin: 0 auto; }
+  .note { background: #fff4e5; border-left: 4px solid #eb6834; padding: 6pt 9pt; border-radius: 4px; margin: 6pt 0; font-size: 9.5pt; }
+  .tip { background: #eaf2fc; border-left: 4px solid var(--blue); padding: 6pt 9pt; border-radius: 4px; margin: 6pt 0; font-size: 9.5pt; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10pt; }
+  .steps { counter-reset: s; list-style: none; padding: 0; }
+  .steps li { counter-increment: s; padding-left: 22pt; position: relative; margin-bottom: 5pt; }
+  .steps li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 15pt; height: 15pt; border-radius: 50%; background: var(--accent); color: white; font-size: 8.5pt; font-weight: 700; text-align: center; line-height: 15pt; }
+  .flow { display: flex; gap: 5pt; align-items: stretch; margin: 6pt 0 8pt; }
+  .flow div { flex: 1; border: 1px solid var(--line); border-radius: 6px; padding: 5pt 6pt; font-size: 8.5pt; background: var(--soft); }
+  .flow b { display: block; font-size: 9pt; color: var(--accent); }
+  .muted { color: var(--muted); }
+</style>
+</head>
+<body>
+
+<section class="cover">
+  <div>
+    <div class="tag">2110403 DSDE-CEDT · Project 2026/1</div>
+    <h1>Bangkok CCTV Traffic<br>BI Dashboard Guide</h1>
+    <div class="bar"></div>
+    <p class="sub">How to start the dashboard, what each page shows, and how to read the numbers. For teammates, graders and anyone opening the app for the first time.</p>
+  </div>
+  <img src="img/overview.png" alt="Dashboard overview page">
+  <div class="meta">Repository: github.com/AscalonX/bkk-cctv-traffic · Data: BMA CCTV (25–31 Aug 2026), OpenStreetMap, Open-Meteo, TMD SYNOP, airport METAR</div>
+</section>
+
+<h2>1. What the dashboard is</h2>
+<p>The dashboard is the <b>BI layer</b> of the project. It reads the <b>gold</b> and <b>insights</b> tables from our DuckLake and turns them into maps and charts. Nothing is typed in by hand: every number comes from the pipeline.</p>
+<div class="flow">
+  <div><b>Images</b>61,319 CCTV frames from 100 cameras</div>
+  <div><b>Cleaning</b>blank, frozen, test-pattern frames removed</div>
+  <div><b>Counting</b>Co-DETR vehicles per frame, SAM2 masks, labeled roads</div>
+  <div><b>DuckLake</b>bronze → silver → gold, joined with scraped weather &amp; places</div>
+  <div><b>Analysis</b>panel regression → insights tables</div>
+  <div><b>Dashboard</b>6 pages in Streamlit</div>
+</div>
+
+<h2>2. Start it</h2>
+<p>You need <a href="https://docs.astral.sh/uv/">uv</a> (it installs Python 3.13 and all packages by itself).</p>
+<pre>git clone https://github.com/AscalonX/bkk-cctv-traffic.git
+cd bkk-cctv-traffic
+./run_all.sh --serve</pre>
+<ol class="steps">
+  <li><code>run_all.sh</code> builds the lake (about 2 s) and re-runs the analysis (about 20 s).</li>
+  <li>Streamlit starts and prints a link, usually <code>http://localhost:8501</code>. Open it in a browser.</li>
+  <li>Next time, if the data did not change, start only the app: <code>cd dashboard &amp;&amp; uv run streamlit run app.py</code></li>
+</ol>
+<div class="tip"><b>Fresh data:</b> <code>./run_all.sh --scrape</code> re-downloads weather, PM2.5, rain and OpenStreetMap data. <code>./run_all.sh --images &lt;folder&gt;</code> re-runs the pixel health check on the raw images. You can rebuild while the dashboard is open, then refresh the browser.</div>
+
+<h2>3. Getting around</h2>
+<p>The left sidebar has six pages. Every chart has a <b>tooltip</b>: hover a dot, bar or line to see the exact value. Maps can be dragged and zoomed with the mouse wheel or the + / − buttons. The ⋮ menu (top right) can switch theme or print a page.</p>
+<table>
+  <tr><th>Page</th><th>Use it to answer</th></tr>
+  <tr><td><b>Overview</b></td><td>How much traffic, where, and when, at a glance</td></tr>
+  <tr><td><b>Camera explorer</b></td><td>What does one camera look like, and how does its traffic change by hour and day?</td></tr>
+  <tr><td><b>Time &amp; weather</b></td><td>Which hours and days are busy? Does rain or PM2.5 matter?</td></tr>
+  <tr><td><b>Places</b></td><td>What is around each camera (schools, offices, malls)?</td></tr>
+  <tr><td><b>Findings</b></td><td>What did the model find, and how sure are we?</td></tr>
+  <tr><td><b>Data quality</b></td><td>How much data was removed and why? Which lake tables exist?</td></tr>
+</table>
+
+<section class="page">
+<h2>4. Overview</h2>
+<img class="shot" src="img/overview.png" alt="Overview page">
+<h3>What you see</h3>
+<ul>
+  <li><b>Six KPI cards:</b> images scanned, clean frames used, cameras, camera-hours, the weekday peak hour and the weekend change. Hover the <b>?</b> icon for how a number was made.</li>
+  <li><b>Map:</b> one dot per camera. Bigger and darker = higher value. Use <i>Color the map by</i> to switch between average vehicles, weekend change and road occupancy.</li>
+  <li><b>Busiest cameras:</b> the top 10 by vehicles per frame.</li>
+  <li><b>Weekday vs weekend line:</b> average vehicles per frame for every hour, blue for weekdays and orange for weekends.</li>
+</ul>
+<div class="tip"><b>Read it like this:</b> the gap between blue and orange is widest at 7–8 am, so the weekend drop is mostly the missing morning commute.</div>
+</section>
+
+<section class="page">
+<h2>5. Camera explorer</h2>
+<img class="shot short" src="img/camera.png" alt="Camera explorer page">
+<h3>How to use</h3>
+<ol class="steps">
+  <li>Pick a camera from the drop-down. It is sorted from busiest to quietest; type to search by number or road name.</li>
+  <li>Check the <b>real CCTV frame</b> (weekday, around noon) and the cleaning line under it: how many images were kept and why others were removed.</li>
+  <li>The small map shows where the camera is (red dot).</li>
+  <li>Read the cards: vehicles per frame, weekday peak hour, weekend change, share of buses and trucks, junction, labeled lanes, rail stations within 1 km, road occupancy.</li>
+  <li>Charts: traffic by hour (weekday vs weekend), weekday road occupancy by direction, day by day, and the vehicle mix.</li>
+</ol>
+<div class="note"><b>Road occupancy</b> = car units on the road ÷ how many cars fit (bus and truck count as 2.5 cars). "–" means that direction was not labeled or has no capacity estimate.</div>
+</section>
+
+<section class="page">
+<h2>6. Time &amp; weather</h2>
+<img class="shot short" src="img/time.png" alt="Time and weather page">
+<ul>
+  <li><b>Heatmap:</b> every row is a day and every column is an hour; darker = more vehicles. ☂ marks hours with rain observed somewhere in Bangkok. White cells = no images that hour (camera outage).</li>
+  <li><b>Rain vs dry:</b> the same hours compared with and without rain.</li>
+  <li><b>PM2.5:</b> average fine dust by hour, weekdays vs weekends (model data from Open-Meteo).</li>
+</ul>
+<div class="note">Rain hours look a little quieter, but moving the rain to other days gives effects just as big. With one week of data we <b>cannot</b> separate rain from normal day-to-day change. The page says this on purpose.</div>
+</section>
+
+<section class="page">
+<h2>7. Places</h2>
+<img class="shot short" src="img/places.png" alt="Places page">
+<ul>
+  <li>Sidebar controls: view (<b>Dots</b>, <b>3D towers</b>, <b>Heatmap</b>), base map, which groups and types to show, a name search, and the ring size around each camera.</li>
+  <li>Green dots are cameras with their ring. Blue = school, orange = office, pink = mall.</li>
+  <li>Tab <b>Places within … m of each camera</b> counts places inside each ring. Change the slider to compare 200 m vs 1 km.</li>
+  <li>The <b>open</b> link in the table opens the place on OpenStreetMap.</li>
+</ul>
+</section>
+
+<section class="page">
+<h2>8. Findings</h2>
+<img class="shot" src="img/findings.png" alt="Findings page">
+<h3>How to read the charts</h3>
+<ul>
+  <li><b>Dot</b> = best estimate. <b>Line / shaded band</b> = 95% confidence interval (the range the true value is likely in).</li>
+  <li><b>Blue</b> = still significant after correcting for testing many things at once (Benjamini–Hochberg). <b>Gray</b> = not enough evidence. That is not the same as "no effect".</li>
+  <li><b>+1 SD</b> means "one typical step between cameras", for example about 1.3 more rail stations or 1.4 more lanes.</li>
+  <li>If a line crosses 0, the effect could be zero.</li>
+</ul>
+<div class="note">All results are <b>associations from a one-week pilot</b>, not proof of cause. Counts from still images measure how many cars are visible, not how fast traffic moves.</div>
+</section>
+
+<section class="page">
+<h2>9. Data quality</h2>
+<img class="shot short" src="img/quality.png" alt="Data quality page">
+<ul>
+  <li><b>Funnel:</b> images scraped → images of the 76 picked cameras → clean frames → camera-hours used in the analysis.</li>
+  <li><b>Removed frames:</b> the 15 cameras that lost the most images, split by reason. Frozen cameras (same picture again and again) are the biggest problem.</li>
+  <li><b>DuckLake tables:</b> every table in the lake with its row count, in the order bronze → silver → gold → insights.</li>
+</ul>
+</section>
+
+<section class="page">
+<h2>10. Words used in the dashboard</h2>
+<table>
+  <tr><th>Term</th><th>Meaning</th></tr>
+  <tr><td>Vehicles per frame</td><td>Average cars, motorcycles, buses and trucks the detector sees in one image.</td></tr>
+  <tr><td>Camera-hour</td><td>One camera in one clock hour, with at least 2 clean images.</td></tr>
+  <tr><td>Weekday peak hour</td><td>The hour with the most vehicles compared with each camera's own average.</td></tr>
+  <tr><td>Weekend change</td><td>Weekend average ÷ weekday average − 1.</td></tr>
+  <tr><td>Road occupancy</td><td>Car units on the road ÷ cars that fit. 0.4 = 40% full.</td></tr>
+  <tr><td>Heavy vehicles</td><td>Share of buses and trucks among all vehicles.</td></tr>
+  <tr><td>Junction</td><td>Team vote: is the camera looking at an intersection?</td></tr>
+  <tr><td>Frozen / blank / test pattern</td><td>Images removed by the pixel health check before counting.</td></tr>
+</table>
+
+<h2>11. If something goes wrong</h2>
+<table>
+  <tr><th>Message</th><th>Fix</th></tr>
+  <tr><td><code>DuckLake catalog missing</code></td><td>Run <code>./run_all.sh</code> once to build the lake.</td></tr>
+  <tr><td><code>Port 8501 is not available</code></td><td>Another Streamlit is running. Use <code>uv run streamlit run app.py --server.port 8510</code>.</td></tr>
+  <tr><td>Map is blank</td><td>The base map needs internet (CARTO tiles). The dots still work offline.</td></tr>
+  <tr><td>Numbers look old</td><td>After a rebuild, press <b>R</b> in the app or use ⋮ → <i>Clear cache</i>, then refresh.</td></tr>
+</table>
+<p class="muted">Built with DuckDB 2 + DuckLake, Streamlit, Altair and pydeck.</p>
+</section>
+
+</body>
+</html>
