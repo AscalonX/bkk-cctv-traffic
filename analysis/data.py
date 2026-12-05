@@ -8,7 +8,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parent
 INPUTS = ROOT / "inputs"
 OUTPUTS = ROOT / "outputs"
-CATALOG = ROOT.parent / "data" / "lake" / "catalog.ducklake"
+CATALOG = ROOT.parent / "data" / "lake" / "catalog.sqlite"
 SIDES = ("incoming", "outgoing")
 CONTINUOUS = ["km_from_center", "schools_500m", "offices_500m", "malls_clean_1000m", "rail_1000m",
               "lanes_total", "bus_stops_500m", "signals_500m"]
@@ -24,8 +24,8 @@ def lake(read_only=True):
     if not CATALOG.exists():
         raise FileNotFoundError(f"DuckLake catalog missing at {CATALOG}; run lake/build.py first")
     con = duckdb.connect()
-    con.sql("INSTALL ducklake; LOAD ducklake")
-    con.sql(f"ATTACH 'ducklake:{CATALOG}' AS lake" + (" (READ_ONLY)" if read_only else ""))
+    con.sql("INSTALL ducklake; INSTALL sqlite; LOAD ducklake")
+    con.sql(f"ATTACH 'ducklake:sqlite:{CATALOG}' AS lake" + (" (READ_ONLY)" if read_only else ""))
     return con
 
 

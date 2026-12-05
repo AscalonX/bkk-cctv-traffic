@@ -1,3 +1,4 @@
+from pathlib import Path
 import csv
 import json
 import math
@@ -6,8 +7,9 @@ import urllib.parse
 import urllib.request
 from collections import defaultdict
 
-RAW = "/home/ray/Chula/CCTV/.scratchpad/context/osm_raw.json"
-OUT = "/home/ray/Chula/CCTV/data/context"
+ROOT = Path(__file__).resolve().parents[1]
+RAW = ROOT / "data" / "raw" / "osm_places_raw.json"
+OUT = ROOT / "data" / "context"
 QUERY = """[out:json][timeout:240];
 area["name:en"="Bangkok"]["admin_level"="4"]->.a;
 (nwr["amenity"~"^(school|kindergarten|college|university)$"](area.a);

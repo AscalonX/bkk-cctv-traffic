@@ -1,13 +1,14 @@
+from pathlib import Path
 import json
 import os
 import sys
 import urllib.parse
 import urllib.request
 
-sys.path.insert(0, "/home/ray/Chula/CCTV/.scratchpad/corr")
-import corr
+import pandas as pd
 
-OUT = "/home/ray/Chula/CCTV/data/context/osm_extra"
+ROOT = Path(__file__).resolve().parents[1]
+OUT = str(ROOT / "data" / "context" / "osm_extra")
 OVERPASS = "https://overpass-api.de/api/interpreter"
 MARGIN_DEG = 0.015
 ROAD_RADIUS_M = 40
@@ -48,9 +49,14 @@ def fetch(query, path):
     print(f"{path}: {len(data['elements'])} elements")
 
 
+def cameras():
+    table = pd.read_csv(ROOT / "data" / "raw" / "cctv_info.csv", dtype={"camera_id": str})
+    return table.rename(columns={"camera_id": "camera", "latitude": "lat", "longitude": "lon"})[["camera", "lat", "lon"]]
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
-    cams = corr.cameras()
+    cams = cameras()
     fetch(poi_query(bbox(cams)), f"{OUT}/pois.json")
     fetch(road_query(cams), f"{OUT}/roads_near_cameras.json")
 

@@ -1,3 +1,4 @@
+from pathlib import Path
 import csv
 import glob
 import gzip
@@ -8,7 +9,9 @@ from datetime import datetime, timedelta
 
 from pymetdecoder import DecodeWarning, synop
 
-OUT = "/home/ray/Chula/CCTV/data/context/weather_stations_observed.csv"
+ROOT = Path(__file__).resolve().parents[2]
+OUT = ROOT / "data" / "context" / "weather_stations_observed.csv"
+SYNOP = ROOT / "data" / "raw" / "synop"
 BANGKOK = timedelta(hours=7)
 FIELDS = ["station", "name", "lat", "lon", "datetime", "utc", "in_cctv_hours", "temp_c", "dewpoint_c", "humidity_pct",
           "wind_dir_deg", "wind_ms", "pressure_msl_hpa", "visibility_km", "cloud_okta", "weather_code", "weather_table",
@@ -18,7 +21,7 @@ warnings.simplefilter("ignore", DecodeWarning)
 
 
 def station_info():
-    stations = json.load(gzip.open("stations.json.gz"))
+    stations = json.load(gzip.open(SYNOP / "stations.json.gz"))
     return {s["id"]: s for s in stations}
 
 
@@ -123,7 +126,7 @@ def decode_file(path, stations, skipped):
 
 def main():
     stations, skipped, rows = station_info(), [], []
-    for path in sorted(glob.glob("synop_*.txt")):
+    for path in sorted(SYNOP.glob("synop_*.txt")):
         rows += decode_file(path, stations, skipped)
     with open(OUT, "w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=FIELDS)

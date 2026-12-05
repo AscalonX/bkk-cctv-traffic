@@ -1,10 +1,12 @@
+from pathlib import Path
 import csv
 import io
 import json
 import urllib.parse
 import urllib.request
 
-OUT = "/home/ray/Chula/CCTV/data/context"
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / "data" / "context"
 START, END = "2026-08-25", "2026-08-31"
 LATS = [round(13.5 + 0.1 * i, 2) for i in range(7)]
 LONS = [round(100.2 + 0.1 * i, 2) for i in range(8)]

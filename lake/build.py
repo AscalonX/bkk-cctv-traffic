@@ -153,8 +153,8 @@ GOLD = {
 def connect_lake():
     LAKE.mkdir(parents=True, exist_ok=True)
     con = duckdb.connect()
-    con.sql("INSTALL ducklake; LOAD ducklake")
-    con.sql(f"ATTACH 'ducklake:{LAKE / 'catalog.ducklake'}' AS lake (DATA_PATH '{LAKE / 'files'}/')")
+    con.sql("INSTALL ducklake; INSTALL sqlite; LOAD ducklake")
+    con.sql(f"ATTACH 'ducklake:sqlite:{LAKE / 'catalog.sqlite'}' AS lake (DATA_PATH '{LAKE / 'files'}/')")
     con.sql("USE lake")
     for schema in ("bronze", "silver", "gold", "insights"):
         con.sql(f"CREATE SCHEMA IF NOT EXISTS {schema}")

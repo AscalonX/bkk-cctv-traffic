@@ -5,7 +5,7 @@ import pandas as pd
 import streamlit as st
 
 ROOT = Path(__file__).resolve().parent
-CATALOG = ROOT.parent / "data" / "lake" / "catalog.ducklake"
+CATALOG = ROOT.parent / "data" / "lake" / "catalog.sqlite"
 CONTEXT = ROOT.parent / "data" / "context"
 CAMERA_IMAGES = ROOT / "assets" / "cameras"
 
@@ -15,8 +15,8 @@ def connection():
     if not CATALOG.exists():
         raise FileNotFoundError(f"DuckLake catalog missing at {CATALOG}; run ./run_all.sh (or lake/build.py) first")
     con = duckdb.connect()
-    con.sql("INSTALL ducklake; LOAD ducklake")
-    con.sql(f"ATTACH 'ducklake:{CATALOG}' AS lake (READ_ONLY)")
+    con.sql("INSTALL ducklake; INSTALL sqlite; LOAD ducklake")
+    con.sql(f"ATTACH 'ducklake:sqlite:{CATALOG}' AS lake (READ_ONLY)")
     return con
 
 

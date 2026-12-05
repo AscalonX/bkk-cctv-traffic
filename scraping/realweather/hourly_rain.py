@@ -1,6 +1,8 @@
+from pathlib import Path
 import pandas as pd
 
-CONTEXT = "/home/ray/Chula/CCTV/data/context"
+ROOT = Path(__file__).resolve().parents[2]
+CONTEXT = ROOT / "data" / "context"
 
 
 def station_hours():
